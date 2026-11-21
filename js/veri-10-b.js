@@ -1,0 +1,1058 @@
+/* 10. sınıf Coğrafya – 3.5 konusu ve 4–7. üniteler */
+(function () {
+  const CA = window.CA;
+  const U = CA.siniflar[10].uniteler;
+  const duz = (liste) => liste.map((n) => ({ ad: n.ad, lon: n.lon, lat: n.lat }));
+
+  /* ---- Harita noktaları ---- */
+  const ETKILESIM = [
+    { ad: "Büyük Menderes Ovası", lon: 27.85, lat: 37.85, s: "Verimli ovada yoğun nüfuslu yerleşmenin geliştiği Büyük Menderes Ovası'nı (Aydın) bul." },
+    { ad: "Çukurova", lon: 35.3, lat: 36.9, s: "Delta ovasında pamuk tarımının yapıldığı Çukurova'yı (Adana) bul." },
+    { ad: "Peribacaları (Nevşehir)", lon: 34.75, lat: 38.63, s: "Volkanik tüfün oyularak konut, depo ve yer altı şehri yapıldığı Nevşehir'i bul." },
+    { ad: "Pamukkale", lon: 29.12, lat: 37.92, s: "Travertenleriyle turizme konu olan Pamukkale'yi (Denizli) bul." },
+    { ad: "Hakkâri", lon: 43.74, lat: 37.57, s: "Dağlık alanda hayvancılığın yapıldığı Hakkâri'yi bul." },
+    { ad: "Elevit Yaylası (Rize)", lon: 41.0, lat: 40.85, s: "Kaçkar Dağları'ndaki geleneksel yayla yerleşmesi Elevit'i (Rize) bul." },
+    { ad: "15 Temmuz Şehitler Köprüsü (İstanbul)", lon: 29.03, lat: 41.05, s: "Boğazın iki yakasını bağlayan 15 Temmuz Şehitler Köprüsü'nü (İstanbul) bul." },
+  ];
+  const ILK_YERLESMELER = [
+    { ad: "Çatalhöyük", lon: 32.83, lat: 37.67, s: "Konya'nın Çumra ilçesindeki, yaklaşık 9.400 yıllık Çatalhöyük'ü bul." },
+    { ad: "Alacahöyük", lon: 34.69, lat: 40.23, s: "Çorum'daki, Hititlerin siyasi ve dinî merkezi olan Alacahöyük'ü bul." },
+    { ad: "Göbeklitepe", lon: 38.92, lat: 37.22, s: "Şanlıurfa'daki, ilk tapınak olarak bilinen Göbeklitepe'yi bul." },
+    { ad: "Yassıhöyük", lon: 31.99, lat: 39.65, s: "Ankara'daki Yassıhöyük'ü bul." },
+    { ad: "Aşıklıhöyük", lon: 34.23, lat: 38.35, s: "Aksaray'daki Aşıklıhöyük'ü bul." },
+    { ad: "Kültepe", lon: 35.63, lat: 38.85, s: "Kayseri'deki Kültepe'yi bul." },
+    { ad: "Arslantepe", lon: 38.36, lat: 38.38, s: "Malatya'daki Arslantepe'yi bul." },
+    { ad: "Yarımburgaz", lon: 28.74, lat: 41.07, s: "İstanbul'daki, en eski mağara yerleşmelerinden Yarımburgaz'ı bul." },
+  ];
+  const FONKSIYON_TR = [
+    { ad: "Çarşamba (Samsun)", lon: 36.72, lat: 41.2, s: "Tarım fonksiyonuyla gelişen Çarşamba'yı (Samsun) bul." },
+    { ad: "Salihli (Manisa)", lon: 28.14, lat: 38.48, s: "Tarım fonksiyonuyla gelişen Salihli'yi (Manisa) bul." },
+    { ad: "Ereğli (Zonguldak)", lon: 31.42, lat: 41.28, s: "Madencilik fonksiyonuyla gelişen Ereğli'yi (Zonguldak) bul." },
+    { ad: "Afşin-Elbistan (Kahramanmaraş)", lon: 37.0, lat: 38.25, s: "Madencilik fonksiyonuyla gelişen Afşin-Elbistan'ı (Kahramanmaraş) bul." },
+    { ad: "Maden (Elâzığ)", lon: 39.67, lat: 38.39, s: "Adını da bu fonksiyondan alan Maden'i (Elâzığ) bul." },
+    { ad: "Aliağa (İzmir)", lon: 26.97, lat: 38.8, s: "Sanayi fonksiyonuyla öne çıkan Aliağa'yı (İzmir) bul." },
+    { ad: "Gaziantep", lon: 37.38, lat: 37.07, s: "Sanayi fonksiyonuyla öne çıkan Gaziantep'i bul." },
+    { ad: "İnegöl (Bursa)", lon: 29.51, lat: 40.08, s: "Ticaret fonksiyonuyla öne çıkan İnegöl'ü (Bursa) bul." },
+    { ad: "Ankara", lon: 32.85, lat: 39.93, s: "Yönetim fonksiyonuyla öne çıkan başkenti bul." },
+    { ad: "Afyonkarahisar", lon: 30.54, lat: 38.76, s: "Sağlık fonksiyonuyla öne çıkan Afyonkarahisar'ı bul." },
+    { ad: "Mersin", lon: 34.63, lat: 36.8, s: "Deniz yolu ulaşımıyla öne çıkan Mersin'i bul." },
+    { ad: "Bodrum (Muğla)", lon: 27.43, lat: 37.03, s: "Turizm fonksiyonuyla öne çıkan Bodrum'u (Muğla) bul." },
+    { ad: "Kemer (Antalya)", lon: 30.56, lat: 36.6, s: "Turizm fonksiyonuyla öne çıkan Kemer'i (Antalya) bul." },
+    { ad: "Gölcük (Kocaeli)", lon: 29.83, lat: 40.72, s: "Askerî fonksiyonuyla öne çıkan Gölcük'ü (Kocaeli) bul." },
+    { ad: "Polatlı (Ankara)", lon: 32.15, lat: 39.58, s: "Askerî fonksiyonuyla öne çıkan Polatlı'yı (Ankara) bul." },
+  ];
+  const GELISMISLIK = [
+    { ad: "ABD", lon: -98, lat: 39, s: "Çalışanlarının %79,1'i üçüncül sektörde olan gelişmiş ülke ABD'yi bul." },
+    { ad: "Kanada", lon: -106, lat: 56, s: "Çalışanlarının yalnızca %1,3'ü tarımda olan Kanada'yı bul." },
+    { ad: "Almanya", lon: 10.4, lat: 51, s: "Birincil sektörün GSYİH payı düşük olan gelişmiş ülkelerden Almanya'yı bul." },
+    { ad: "İngiltere", lon: -1.5, lat: 52.5, s: "Birincil sektörün GSYİH payı düşük olan gelişmiş ülkelerden İngiltere'yi bul." },
+    { ad: "Japonya", lon: 138, lat: 36, s: "Birincil sektörün GSYİH payı düşük olan gelişmiş ülkelerden Japonya'yı bul." },
+    { ad: "Çad", lon: 18.7, lat: 15.5, s: "Çalışanlarının %69,1'i tarımda olan Çad'ı bul." },
+    { ad: "Zambiya", lon: 27.8, lat: -13.5, s: "Çalışanlarının %55,4'ü tarımda olan Zambiya'yı bul." },
+    { ad: "Kamerun", lon: 12.3, lat: 5.5, s: "Birincil sektörün GSYİH payı yüksek olan az gelişmiş ülkelerden Kamerun'u bul." },
+    { ad: "Gana", lon: -1.2, lat: 7.9, s: "Birincil sektörün GSYİH payı yüksek olan az gelişmiş ülkelerden Gana'yı bul." },
+    { ad: "Ruanda", lon: 29.9, lat: -2, s: "Birincil sektörün GSYİH payı yüksek olan az gelişmiş ülkelerden Ruanda'yı bul." },
+    { ad: "Bhutan", lon: 90.4, lat: 27.5, s: "Birincil sektörün GSYİH payı yüksek olan az gelişmiş ülkelerden, Asya'daki Bhutan'ı bul." },
+  ];
+  const AFETLER = [
+    { ad: "Oklahoma (ABD)", lon: -97.5, lat: 35.5, s: "2023'te kasırganın büyük hasara yol açtığı Oklahoma'yı (ABD) bul.", a: "Önlemler: erken uyarı, tahliye, yer altı sığınakları." },
+    { ad: "Rio Grande do Sul (Brezilya)", lon: -53, lat: -30, s: "2024'te 2 milyon 300 bin kişiyi etkileyen su baskınının yaşandığı Rio Grande do Sul'u bul.", a: "Önlemler: akarsu yataklarının ıslahı, yatağa imar yasağı, erken uyarı ve tahliye." },
+    { ad: "Petropolis (Brezilya)", lon: -43.18, lat: -22.5, s: "2022'de şiddetli yağışların ardından heyelanın yaşandığı Petropolis'i bul.", a: "Önlemler: istinat duvarları ve riskli yerleşmelerin taşınması." },
+    { ad: "Töhoku ve Fukuşima (Japonya)", lon: 141.3, lat: 37.8, s: "2011'de 9,1 büyüklüğündeki deprem, tsunami ve nükleer santral kazasının yaşandığı yeri bul." },
+    { ad: "Muğla (Türkiye)", lon: 28.36, lat: 37.2, s: "2021 yazında büyük orman yangınlarının yaşandığı Muğla'yı bul." },
+    { ad: "Bem (İran)", lon: 58.35, lat: 29.1, s: "2003'te 6,6 büyüklüğündeki depremde yaklaşık 26 bin kişinin öldüğü Bem'i bul." },
+    { ad: "Coquimbo (Şili)", lon: -71.3, lat: -30, s: "2015'te 8,3 büyüklüğündeki depremde 13 kişinin hayatını kaybettiği Şili kıyısını bul." },
+    { ad: "Potenza (İtalya)", lon: 15.8, lat: 40.64, s: "#weResilient dirençli toplum stratejisinin uygulandığı Potenza'yı (İtalya) bul." },
+  ];
+  const DIRENC_TR = [
+    { ad: "Antalya", lon: 30.7, lat: 36.9, s: "OECD'nin dirençli şehir pilot çalışması yaptığı, Akdeniz kıyısındaki şehri bul." },
+    { ad: "Bursa", lon: 29.06, lat: 40.19, s: "OECD'nin dirençli şehir pilot çalışması yaptığı, Marmara'nın güneyindeki şehri bul." },
+    { ad: "Bodrum (Muğla)", lon: 27.43, lat: 37.03, s: "2017'deki 6,6 büyüklüğündeki depremin ardından tsunaminin gözlendiği Bodrum'u bul." },
+    { ad: "Doğanbey, Seferihisar (İzmir)", lon: 26.85, lat: 38.07, s: "30 Ekim 2020 depreminin ardından tsunaminin etkilediği Seferihisar kıyısını bul." },
+    { ad: "İstanbul", lon: 29.0, lat: 41.02, s: "2020'de kıyı ilçeleri için tsunami risk analizi yapılan ve Kandilli Rasathanesi'nin bulunduğu şehri bul." },
+  ];
+  const ANAYURT = [
+    { ad: "Altay Dağları", lon: 88, lat: 49, s: "Türklerin ilk ana yurdunun merkezi sayılan dağları bul." },
+    { ad: "Kingan Dağları", lon: 121, lat: 49, s: "Ana yurdun doğu sınırını oluşturan dağları bul." },
+    { ad: "Sibirya Ormanları", lon: 100, lat: 62, s: "Ana yurdun kuzey sınırını oluşturan orman kuşağını bul." },
+    { ad: "Ural Dağları", lon: 59, lat: 58, s: "Ana yurdun batı sınırında yer alan dağları bul." },
+    { ad: "Hazar Denizi", lon: 51, lat: 42, s: "Ana yurdun batı sınırında yer alan kapalı denizi bul." },
+    { ad: "Hindikuş Dağları", lon: 70, lat: 35.5, s: "Ana yurdun güney sınırındaki Hindikuş Dağları'nı bul." },
+    { ad: "Altın Dağları", lon: 90, lat: 38.5, s: "Ana yurdun güney sınırındaki Altın Dağları'nı bul." },
+    { ad: "Macaristan ovaları", lon: 19.5, lat: 47, s: "Türklerin göç ettiği, Orta Avrupa'daki geniş otlaklı ovaları bul." },
+    { ad: "Karadeniz'in kuzeyi", lon: 34, lat: 48.5, s: "Sakaların MÖ 8. yüzyılda göç ettiği, Karadeniz'in kuzeyindeki bozkırları bul." },
+    { ad: "Anadolu", lon: 33, lat: 38.5, s: "Oğuzların 10–13. yüzyıllarda Hazar'ın güneyinden geçerek ulaştığı yarımadayı bul." },
+  ];
+  const MIRAS = [
+    { ad: "Orhun Yazıtları (Moğolistan)", lon: 102.8, lat: 47.56, s: "8. yüzyılda Bilge Kağan, Tonyukuk ve Kültigin adına dikilen yazıtların yerini bul." },
+    { ad: "Esik Kurganı (Kazakistan)", lon: 77.45, lat: 43.35, s: "Saka dönemine ait altın zırhın bulunduğu Esik Kurganı'nı bul." },
+    { ad: "Bibi Hanım Camii (Semerkant)", lon: 66.98, lat: 39.66, s: "Özbekistan'ın Semerkant şehrindeki Bibi Hanım Camii'ni bul." },
+    { ad: "Cuma Camii (İsfahan)", lon: 51.68, lat: 32.67, s: "İran'ın İsfahan şehrindeki Cuma Camii'ni bul." },
+    { ad: "Tac Mahal (Hindistan)", lon: 78.04, lat: 27.17, s: "Babürler dönemine ait anıt mezar Tac Mahal'i bul." },
+    { ad: "Anıtkabir (Ankara)", lon: 32.84, lat: 39.93, s: "Türkiye'nin başkentindeki anıt mezarı bul." },
+    { ad: "Menûçihr Camii (Kars)", lon: 43.57, lat: 40.5, s: "Anadolu'nun fethinin sembolü sayılan Menûçihr Camii'ni bul." },
+    { ad: "Mostar (Bosna Hersek)", lon: 17.8, lat: 43.34, s: "Balkanlardaki Osmanlı dönemi Türk mimarisi örneği Mostar'ı bul." },
+  ];
+  const TESKILAT = [
+    { ad: "Kazan (Tataristan)", lon: 49.1, lat: 55.8, s: "2014 Türk Dünyası Kültür Başkenti'ni bul." },
+    { ad: "Şeki (Azerbaycan)", lon: 47.17, lat: 41.2, s: "2016 Türk Dünyası Kültür Başkenti'ni bul." },
+    { ad: "Hiva (Özbekistan)", lon: 60.36, lat: 41.38, s: "2020 Türk Dünyası Kültür Başkenti'ni bul." },
+    { ad: "Bursa (Türkiye)", lon: 29.06, lat: 40.19, s: "2022 Türk Dünyası Kültür Başkenti'ni bul." },
+    { ad: "Macaristan", lon: 19.5, lat: 47, s: "2018'de Türk Devletleri Teşkilatı'nda gözlemci olan Avrupa ülkesini bul." },
+    { ad: "Kazakistan", lon: 68, lat: 49, s: "Hem TÜRKSOY'un hem Türk Devletleri Teşkilatı'nın kurucularından Kazakistan'ı bul." },
+    { ad: "Tıva", lon: 94.4, lat: 51.7, s: "TÜRKSOY gözlemcisi olan, Güney Sibirya'daki Tıva'yı bul." },
+    { ad: "Saha (Yakut)", lon: 129.7, lat: 62, s: "TÜRKSOY gözlemcisi olan, Doğu Sibirya'daki Saha'yı bul." },
+  ];
+
+  /* ============================================================ 3.5 */
+  U[2].konular.push({
+    id: "yer-sekilleri-beseri", ad: "Yeryüzü Şekilleri ve Beşerî Faaliyetler", ikon: "🏞️", sayfa: "s. 99–107",
+    giris: "Ova, dağ ve kıyı; nüfusu, ulaşımı, ekonomiyi ve kültürü nasıl biçimlendirir?",
+    bilgi: [
+      { b: "Karşılıklı etkileşim", m: "<b>Beşerî faaliyetler</b>, insanların günlük hayatındaki ekonomik, sosyal ve kültürel faaliyetlerin tümüdür. İklim, su kaynakları ve yeryüzü şekilleri bu faaliyetleri belirler; insan da yeryüzü şekillerini etkiler: Barajlar akarsuların akışını ve vadilerin yapısını değiştirir; tarım ve şehirleşme doğal bitki örtüsünü azaltıp erozyon riskini artırabilir." },
+      { tip: "tablo", b: "Yeryüzü şekilleri neyi etkiler?", genis: true, bas: ["Alan", "Etki", "Örnek"], sat: [
+        ["Yerleşme ve nüfus", "Verimli ovalar ve nehir vadileri yoğun nüfuslu, dağlık bölgeler seyrek nüfusludur", "Nil Vadisi, Büyük Menderes Vadisi, Çukurova"],
+        ["Ulaşım ve iletişim", "Düzlüklerde yol yapımı kolay ve ucuzdur; dağlık alanda tünel ve viyadük gerekir; kıyılar deniz yolu için avantajlıdır", "Landwasser Viyadüğü (İsviçre)"],
+        ["Ekonomik faaliyetler", "Ovalar tarım ve hayvancılığa, dağlık alanlar ormancılık ve madenciliğe, kıyılar balıkçılık, denizcilik ve turizme elverişlidir", "Delta ovasında pamuk tarımı (Adana)"],
+        ["Sosyal ve kültürel özellikler", "Dağlık bölgelerdeki izole topluluklar kendine özgü kültür geliştirir", "Karadeniz dağ köylerinin yemek, müzik, halk oyunu ve mimarisi"],
+      ] },
+      { b: "İmkân da var, risk de", l: [
+        "<b>Nil Vadisi (Mısır):</b> Geniş düzlükler ve verimli alüvyal topraklar yüksek tarımsal üretim sağlar, yerleşmeyi ve ulaşımı kolaylaştırır; ancak nehrin zaman zaman taşması tehlike oluşturur.",
+        "<b>Nevşehir tüf platosu:</b> Kolay işlenen peribacaları oyularak konut, hayvan barınağı ve depo yapılmış; tehlikeli dönemlerde binlerce kişinin saklandığı yer altı şehirleri kurulmuştur. Peribacaları bölgeyi turizm merkezine dönüştürmüştür.",
+      ] },
+      { tip: "harita", b: "Türkiye'den etkileşim örnekleri", harita: "turkiye", etiket: true, noktalar: duz(ETKILESIM) },
+    ],
+    oyunlar: [
+      { tip: "sinifla", ad: "Ova, Dağ, Kıyı", acik: "Özelliği en uygun yeryüzü şekline yerleştir.", kategoriler: ["Ovalar ve vadiler", "Dağlık alanlar", "Kıyılar"], ogeler: [
+        { t: "Tarım için ideal koşullar", k: 0 }, { t: "Yoğun nüfuslu yerleşmeler", k: 0 }, { t: "Kara ve demir yolu yapımının kolay ve ucuz olması", k: 0 }, { t: "Verimli alüvyal topraklar", k: 0 },
+        { t: "Ormancılık ve madencilik", k: 1 }, { t: "Tünel ve viyadük gerektiren yollar", k: 1 }, { t: "Seyrek nüfus", k: 1 }, { t: "İzole yaşam ve kendine özgü kültür", k: 1 },
+        { t: "Balıkçılık", k: 2 }, { t: "Denizcilik", k: 2 }, { t: "Deniz yolu ulaşımında avantaj", k: 2 },
+      ] },
+      { tip: "harita", harita: "turkiye", ad: "Etkileşim Haritası", acik: "Yeryüzü şekli ile beşerî faaliyet örneğini haritada bul.", noktalar: ETKILESIM },
+      { tip: "eslestir", ad: "Örnek ve Etki", acik: "Yeri, kitaptaki etkileşim örneğiyle eşleştir.", ciftler: [
+        ["Nil Vadisi", "Verimli alüvyal topraklarda yüksek tarımsal üretim; taşkın riski"],
+        ["Nevşehir peribacaları", "Oyularak konut, depo ve hayvan barınağı yapılması"],
+        ["Karadeniz dağ köyleri", "İzole yaşamın doğurduğu kendine has yemek, müzik ve mimari"],
+        ["Landwasser Viyadüğü", "Dağlık bölgede demir yolu için pahalı mühendislik çözümü"],
+        ["Pamukkale Travertenleri", "Yeryüzü şeklinin turizme konu olması"],
+        ["Hakkâri'nin dağlık alanları", "Hayvancılık"],
+        ["Adana'daki delta ovası", "Pamuk tarımı"],
+      ] },
+      { tip: "quiz", ad: "Etkileşim Soruları", acik: "Yeryüzü şekilleri ve insan.", sorular: [
+        { s: "Beşerî faaliyetler neyi kapsar?", d: "İnsanların ekonomik, sosyal ve kültürel faaliyetlerinin tümünü", y: ["Yalnızca tarım ve hayvancılığı", "Yalnızca doğal süreçleri", "Yalnızca sanayi üretimini"] },
+        { s: "Hangisi insanın yeryüzü şekillerini etkilemesine örnektir?", d: "Barajların akarsu akışını ve vadi yapısını değiştirmesi", y: ["Dağlık alanlarda nüfusun seyrek olması", "Ovalarda tarımın gelişmesi", "Kıyılarda balıkçılığın yapılması"] },
+        { s: "Dağlık bölgelerde kara ve demir yolu yapımını pahalılaştıran nedir?", d: "Tünel ve viyadük gibi mühendislik çözümlerine ihtiyaç duyulması", y: ["Nüfusun çok yoğun olması", "Toprağın çok verimli olması", "Deniz yolunun bulunması"] },
+        { s: "Nil Vadisi'nde yaşayanlar için tehlike oluşturan durum hangisidir?", d: "Nil Nehri'nin zaman zaman taşkın yapması", y: ["Toprakların verimsiz olması", "Ulaşımın çok zor olması", "Düzlük alanın bulunmaması"] },
+        { s: "Nevşehir'de yer altı şehirlerinin yapılabilmesini sağlayan arazi özelliği nedir?", d: "Volkanik tüfün kolay işlenebilmesi", y: ["Arazinin granitten oluşması", "Kıyıya yakın olması", "Gür ormanlarla kaplı olması"] },
+        { s: "Karadeniz kıyı kuşağındaki dağ köylerinde kültürün kendine has özellikler taşıması en çok neyle ilgilidir?", d: "Dağlık yapı nedeniyle daha izole bir yaşam sürülmesiyle", y: ["Nüfusun çok kalabalık olmasıyla", "Deniz ticaretinin yoğunluğuyla", "Geniş ovaların varlığıyla"] },
+        { s: "Hangisi tarih boyunca tarımsal üretimin merkezi olmuş, yoğun nüfuslu yerlerden biri değildir?", d: "Kaçkar Dağları", y: ["Nil Vadisi", "Çukurova", "Büyük Menderes Vadisi"] },
+        { s: "Tarım ve şehirleşme, doğal ortamda hangi sonuca yol açabilir?", d: "Doğal bitki örtüsünün azalmasına ve erozyon riskinin artmasına", y: ["Dağların yükselmesine", "Deprem sayısının azalmasına", "Akarsuların çoğalmasına"] },
+      ] },
+    ],
+  });
+
+  /* ============================================================ 4 */
+  U[3] = {
+    ad: "Beşerî Sistemler ve Süreçler",
+    konular: [
+      {
+        id: "yerlesme-faktorleri", ad: "Yerleşmelerin Kuruluşu ve Yer Seçimi", ikon: "🏕️", sayfa: "s. 121–124",
+        giris: "Mağaradan metropole: İnsan nereye, neden yerleşir?",
+        bilgi: [
+          { b: "Yerleşme nedir?", m: "İnsanların barınma, korunma ve sosyoekonomik ihtiyaçlarını sürdürdükleri yerlere <b>yerleşme</b> denir. İlk yerleşme alanlarının seçiminde <b>elverişli iklim</b> ve <b>yeterli su kaynakları</b> öne çıkmıştır; av hayvanlarının varlığı ile barınak ve alet yapımına uygun malzeme de etkili olmuştur." },
+          { b: "Zaman içinde yerleşme", l: [
+            "<b>Paleolitik Çağ:</b> Avcı-toplayıcı, göçebe yaşam; kaya oyukları, mağaralar ve ağaç kovukları barınaktır.",
+            "<b>Neolitik Çağ:</b> Tarım ve hayvancılıkla yerleşik hayata geçiş; taş, toprak ve bitkiden basit evler.",
+            "<b>Madenlerin işlenmesi:</b> Bakır, tunç ve demirle birlikte madene ve oduna yakın ağaçlık yerler de tercih edilir. Demir saban üretimi artırır; ürün fazlası takasla ticareti başlatır.",
+            "<b>Şehirler:</b> Ticaret yolları üzerinde ve limanların çevresinde ortaya çıkar; bazıları yönetim merkezi olur.",
+            "<b>Sanayi Devrimi:</b> Sanayi tesisleri ve kırdan şehre göç, şehirleri hızla büyütür; <b>metropoller</b> doğar.",
+          ] },
+          { tip: "tablo", b: "Doğal faktörler", genis: true, bas: ["Faktör", "Etkisi"], sat: [
+            ["İklim", "Orta kuşak karalarında yerleşme yoğun; kutuplara yakın alanlarda, Ekvator çevresinde ve çöllerde seyrektir"],
+            ["Topoğrafya", "Yer şekilleri, yükselti, eğim, bakı, dağların uzanışı. Dağlık ve engebeli alanlar yerleşmeyi sınırlar, düzlükler yoğunlaştırır"],
+            ["Su kaynakları", "Yerleşmeler çoğunlukla su kaynaklarının yakınında kurulur"],
+            ["Toprak yapısı", "Verimli topraklar tercih edilir; tuzlu, çorak topraklar ve bataklıklarda yerleşme seyrektir"],
+            ["Kara ve denizlerin dağılışı", "Karalar Kuzey Yarım Küre'de daha fazla olduğu için yerleşmelerin büyük kısmı buradadır"],
+            ["Bitki örtüsü", "Gür ormanlar yerleşmeyi sınırlar (Amazon ve Kongo havzaları)"],
+          ] },
+          { tip: "tablo", b: "Beşerî faktörler", genis: true, bas: ["Faktör", "Etkisi"], sat: [
+            ["Ekonomik faaliyetler", "Faaliyet çeşitliliği ve iş gücü talebi fazla olan yerleşmeler daha çok gelişir"],
+            ["Ulaşım olanakları", "Ulaşımın geliştiği yerde ekonomik çeşitlilik ve iş gücü talebi artar"],
+            ["Göçler", "İş imkânı olan yerleşmeler göç alır, olmayanlar işsizlik nedeniyle göç verir"],
+            ["Bilim ve teknolojideki gelişmeler", "Eskiden tercih edilmeyen alanlarda yerleşme kurulabilir (ör. denizin doldurulmasıyla kazanılan alanlar)"],
+          ] },
+        ],
+        oyunlar: [
+          { tip: "sirala", ad: "Mağaradan Metropole", acik: "Yerleşmenin gelişim aşamalarını eskiden yeniye sırala.", sira: [
+            "Göçebe avcı-toplayıcılar mağara ve kaya oyuklarında barınır",
+            "Tarım ve hayvancılıkla yerleşik hayata geçilir",
+            "Madenler işlenir; demir saban tarımsal üretimi artırır",
+            "Ticaret yolları ve limanların çevresinde şehirler ortaya çıkar",
+            "Sanayi Devrimi ile şehirler hızla büyür, metropoller oluşur",
+          ] },
+          { tip: "sinifla", ad: "Doğal mı, Beşerî mi?", acik: "Yerleşmeyi etkileyen faktörü doğru gruba yerleştir.", kategoriler: ["Doğal faktör", "Beşerî faktör"], ogeler: [
+            { t: "İklim", k: 0 }, { t: "Topoğrafya", k: 0 }, { t: "Su kaynakları", k: 0 }, { t: "Toprak yapısı", k: 0 }, { t: "Kara ve denizlerin dağılışı", k: 0 }, { t: "Bitki örtüsü", k: 0 },
+            { t: "Ekonomik faaliyetler", k: 1 }, { t: "Ulaşım olanakları", k: 1 }, { t: "Göçler", k: 1 }, { t: "Bilim ve teknolojideki gelişmeler", k: 1 },
+          ] },
+          { tip: "eslestir", ad: "Faktör ve Sonuç", acik: "Faktörü yol açtığı durumla eşleştir.", adet: 7, ciftler: [
+            ["İklim", "Çöllerde ve kutuplara yakın alanlarda yerleşmenin seyrek olması"],
+            ["Topoğrafya", "Dağlık ve engebeli alanlarda yerleşmenin sınırlanması"],
+            ["Toprak yapısı", "Tuzlu ve çorak arazilerde yerleşmenin seyrek olması"],
+            ["Kara ve denizlerin dağılışı", "Yerleşmelerin büyük kısmının Kuzey Yarım Küre'de olması"],
+            ["Bitki örtüsü", "Amazon ve Kongo havzalarında yerleşmenin seyrek olması"],
+            ["Bilim ve teknoloji", "Denizin doldurulmasıyla kazanılan alanlarda yerleşme kurulması"],
+            ["Göçler", "İş imkânı kısıtlı yerleşmelerin nüfus kaybetmesi"],
+          ] },
+          { tip: "quiz", ad: "Yer Seçimi Soruları", acik: "Yerleşmelerin kuruluşu.", sorular: [
+            { s: "İnsanın yerleşik hayata geçmesini sağlayan gelişme hangisidir?", d: "Neolitik Çağ'da tarım ve hayvancılığa yönelmesi", y: ["Sanayi Devrimi", "Limanların kurulması", "Demirin işlenmesi"] },
+            { s: "İlk yerleşme alanlarının seçiminde öne çıkan iki unsur hangisidir?", d: "Elverişli iklim ve yeterli su kaynakları", y: ["Maden yatakları ve limanlar", "Sanayi tesisleri ve yollar", "Gür ormanlar ve yüksek dağlar"] },
+            { s: "Maden işleyen topluluklar yerleşme için neden ağaçlık yerleri de tercih etmiştir?", d: "Madeni eritmek için bol oduna ihtiyaç duyulduğu için", y: ["Ormanda tarım daha kolay olduğu için", "Ağaçlık yerlerde iklim daha sıcak olduğu için", "Ticaret yolları ormandan geçtiği için"] },
+            { s: "Şehir yerleşmeleri ilk olarak nerelerde ortaya çıkmıştır?", d: "Ticaret yolları üzerinde ve limanların çevresinde", y: ["Yüksek dağ yamaçlarında", "Gür yağmur ormanlarında", "Kutup çevresinde"] },
+            { s: "Nüfusu hızla artıp alanı çok büyüyen şehir yerleşmelerine ne ad verilir?", d: "Metropol", y: ["Mezra", "Kasaba", "Oba"] },
+            { s: "Sanayi Devrimi yerleşme yeri seçiminde nasıl bir değişime yol açmıştır?", d: "Doğal koşulların yanında beşerî ve ekonomik faaliyetler de belirleyici olmuştur", y: ["Doğal koşullar tek belirleyici olmuştur", "Şehirlerden kırlara göç başlamıştır", "Yerleşmeler su kaynaklarından uzaklaşmıştır"] },
+            { s: "Yeryüzündeki yerleşmelerin büyük kısmı neden Kuzey Yarım Küre'dedir?", d: "Karaların kapladığı alan bu yarım kürede daha fazla olduğu için", y: ["Güney Yarım Küre'de hiç su olmadığı için", "Kuzeyde iklim her yerde sıcak olduğu için", "Güneyde hiç ova bulunmadığı için"] },
+            { s: "Tropikal yağmur ormanlarında yerleşmenin seyrek olmasının temel nedeni nedir?", d: "Gür bitki örtüsünün ekonomik faaliyetleri ve ulaşımı zorlaştırması", y: ["Su kaynaklarının yetersizliği", "Arazinin çok yüksek olması", "Toprakların donmuş olması"] },
+            { s: "Demirden saban yapılması hangi sonucu doğurmuştur?", d: "Tarım alanları genişlemiş ve üretim artmıştır", y: ["Göçebe yaşam yaygınlaşmıştır", "Şehirler küçülmüştür", "Ticaret sona ermiştir"] },
+          ] },
+        ],
+      },
+      {
+        id: "yerlesme-tipleri", ad: "Yerleşme Tipleri", ikon: "🏘️", sayfa: "s. 125",
+        giris: "Köy altından metropole: Kır ve şehir yerleşmeleri nasıl ayrılır?",
+        bilgi: [
+          { b: "Kır mı, şehir mi?", m: "Ayrımda <b>nüfus miktarı</b>, <b>ekonomik faaliyet türü</b> ve <b>idari yapı</b> gibi ölçütler kullanılır. Ölçütler değişirse yerleşmenin tipi de değişir: Ekonomisi değişen bir kır yerleşmesi göç alıp şehre dönüşebilir." },
+          { tip: "tablo", b: "Türkiye'de kır yerleşmeleri", bas: ["Tür", "Özellik"], sat: [
+            ["Kasaba", "Nüfusu 2.000 ile 10.000 arasında"],
+            ["Köy", "Nüfusu 2.000'in altında"],
+            ["Köy altı yerleşmesi", "İdari olarak köye bağlı; sürekli ya da geçici kullanılır"],
+          ] },
+          { tip: "tablo", b: "Köy altı yerleşmeleri", genis: true, bas: ["Yerleşme", "Kullanım", "Özellik"], sat: [
+            ["Mahalle", "Sürekli", "Köy sınırları içindeki birden çok sürekli yerleşmenin her biri"],
+            ["Mezra", "Sürekli", "Köyden uzakta, birkaç ev ve tarım alanından oluşur"],
+            ["Yayla", "Geçici", "Hayvancılık, tarım, turizm ve ticaret için kullanılır; Türkiye'de yaygındır"],
+            ["Oba", "Geçici", "Konargöçer ailelerin yazın kurduğu, asıl faaliyeti hayvancılık olan yerleşme"],
+            ["Kom", "Geçici", "Hayvancılık için köyden uzakta ev ve eklentilerinden oluşur"],
+          ] },
+          { tip: "tablo", b: "Türkiye'de nüfusa göre şehirler", bas: ["Tür", "Nüfus"], sat: [
+            ["Küçük şehir", "20 bine kadar"], ["Orta şehir", "20 bin – 100 bin"], ["Büyük şehir", "100 bin – 1 milyon"], ["Metropol (milyonluk şehir)", "1 milyonun üzerinde"],
+          ] },
+          { b: "Şehir", m: "Yaşayanların büyük kısmının <b>tarım dışı faaliyetlerden</b> geçindiği, yoğun nüfuslu ve organize olmuş yerleşmedir. Kır yerleşmelerinde ise geçim ağırlıklı olarak tarım ve hayvancılığa dayanır." },
+        ],
+        oyunlar: [
+          { tip: "sinifla", ad: "Sürekli mi, Geçici mi?", acik: "Köy altı yerleşmesini kullanım süresine göre yerleştir.", kategoriler: ["Yıl boyu yaşanır", "Geçici kullanılır"], ogeler: [
+            { t: "Mahalle", k: 0 }, { t: "Mezra", k: 0 }, { t: "Yayla", k: 1 }, { t: "Oba", k: 1 }, { t: "Kom", k: 1 },
+          ] },
+          { tip: "eslestir", ad: "Yerleşme Sözlüğü", acik: "Yerleşmeyi tanımıyla eşleştir.", adet: 7, ciftler: [
+            ["Mezra", "Köyden uzakta, birkaç ev ve tarım alanından oluşan köy altı yerleşmesi"],
+            ["Oba", "Konargöçer ailelerin yaz mevsiminde kurduğu geçici yerleşme"],
+            ["Kom", "Hayvancılık için köyden uzakta ev ve eklentilerinden oluşan geçici yerleşme"],
+            ["Yayla", "Hayvancılık, tarım, turizm ve ticaret için kullanılan geçici yerleşme"],
+            ["Mahalle", "Köy sınırları içindeki sürekli yerleşmelerin her biri"],
+            ["Kasaba", "Nüfusu 2.000 ile 10.000 arasında olan kır yerleşmesi"],
+            ["Metropol", "Nüfusu 1 milyonun üzerinde olan şehir"],
+          ] },
+          { tip: "sirala", ad: "Küçükten Büyüğe", acik: "Yerleşmeleri nüfus büyüklüğüne göre küçükten büyüğe sırala.", sira: ["Köy", "Kasaba", "Orta şehir", "Büyük şehir", "Metropol"] },
+          { tip: "quiz", ad: "Hangi Tip Yerleşme?", acik: "Nüfus ve özelliklere göre karar ver.", sorular: [
+            { s: "Türkiye'de nüfusu 1.500 olan bir kır yerleşmesi hangi gruptadır?", d: "Köy", y: ["Kasaba", "Küçük şehir", "Orta şehir"] },
+            { s: "Türkiye'de nüfusu 6.000 olan bir kır yerleşmesi hangi gruptadır?", d: "Kasaba", y: ["Köy", "Mezra", "Orta şehir"] },
+            { s: "Nüfusu 60 bin olan bir şehir hangi gruptadır?", d: "Orta şehir", y: ["Küçük şehir", "Büyük şehir", "Metropol"] },
+            { s: "Nüfusu 400 bin olan bir şehir hangi gruptadır?", d: "Büyük şehir", y: ["Orta şehir", "Metropol", "Küçük şehir"] },
+            { s: "Hangisi kır ve şehir ayrımında kullanılan ölçütlerden biri değildir?", d: "Yerleşmenin kuruluş yılı", y: ["Nüfus miktarı", "Ekonomik faaliyet türü", "İdari yapı"] },
+            { s: "Şehir yerleşmelerinde yaşayanların büyük kısmı geçimini nereden sağlar?", d: "Tarım dışı faaliyetlerden", y: ["Yalnızca hayvancılıktan", "Yalnızca tarımdan", "Avcılık ve toplayıcılıktan"] },
+            { s: "Hangisi yılın belirli dönemlerinde kullanılan geçici köy altı yerleşmelerinden biri değildir?", d: "Mezra", y: ["Yayla", "Oba", "Kom"] },
+            { s: "Köy altı yerleşmeleri idari olarak nereye bağlıdır?", d: "Köye", y: ["Doğrudan ile", "Doğrudan ilçeye", "Hiçbir yere"] },
+          ] },
+        ],
+      },
+      {
+        id: "turkiye-yerlesmeler", ad: "Türkiye'de Yerleşmeler ve İlk Yerleşmeler", ikon: "🏺", sayfa: "s. 126–129",
+        giris: "Höyüklerden bugüne Türkiye'de yerleşmenin dağılışı ve korunması gereken hassas alanlar.",
+        bilgi: [
+          { b: "Türkiye'de dağılışı belirleyenler", l: [
+            "Yerleşme yoğunluğu <b>batıdan doğuya</b> ve <b>kıyıdan iç kesimlere</b> gidildikçe genel olarak azalır.",
+            "Sıcaklığın elverişli, yağışın yeterli olduğu kıyı kesimlerinde yerleşme yoğundur.",
+            "Türkiye genç oluşumlu, yüksek ve engebeli bir arazidedir; bu yüzden yerleşme olanakları kısa mesafelerde değişir. Dağlık ve yüksek alanlarda yerleşme seyrektir.",
+            "Birçok yerleşme su kaynaklarına yakın kurulmuştur (ör. akarsu kıyısındaki Amasya).",
+            "Ulaşımın ve ekonomik faaliyetlerin geliştiği yerleşmeler göç alarak genişler; kısıtlı olanlar göç vererek küçülür.",
+          ] },
+          { b: "Türkiye'de ilk yerleşmeler", m: "En eski yerleşim yerleri mağaralardır: <b>Beldibi</b> (Antalya), <b>Yarımburgaz</b> (İstanbul), <b>Çarkini</b> (Antalya), <b>Üçağızlı</b> (Hatay). Yıkılan yerleşmelerin kalıntılarının üst üste birikmesiyle oluşan yayvan tepelere <b>höyük</b> denir: Çatalhöyük (Konya), Alacahöyük (Çorum), Yassıhöyük (Ankara), Aşıklıhöyük (Aksaray), Arslantepe (Malatya), Kültepe (Kayseri)." },
+          { tip: "harita", b: "İlk yerleşmelerden bazıları", harita: "turkiye", etiket: true, noktalar: duz(ILK_YERLESMELER) },
+          { tip: "tablo", b: "Üç önemli merkez", genis: true, bas: ["Yer", "Öne çıkan bilgiler"], sat: [
+            ["Çatalhöyük (Çumra, Konya)", "1958'de keşfedildi; yaklaşık 9.400 yıllık. 18 yapı katı, 21 m yükseklik. Kerpiç, ağaç ve kamıştan tek katlı evlere damdaki delikten girilir. 2012'de UNESCO Dünya Miras Listesi'ne alındı"],
+            ["Alacahöyük (Alaca, Çorum)", "Hititlerin siyasi ve dinî merkezi. Kazılar 1935'te başladı. Sfenksler, mabet saray kompleksi, Eski Tunç Çağı kral mezarları. 4 kültüre ait 15 yapı katı"],
+            ["Göbeklitepe (Şanlıurfa)", "Kent merkezinin 18 km kuzeydoğusunda, Örencik köyü yakınında. 1963'te keşfedildi, kazılar 1994'ten sonra. Avcı-toplayıcıların inşa ettiği ilk tapınak"],
+          ] },
+          { b: "Hassas alan: Salda Gölü", l: [
+            "<b>Konum:</b> Burdur'un Yeşilova ilçesi; Toros Dağları arasında, 1.193 m yükseklikte. Kapalı havza; derinlik 184 m, alan 44 km².",
+            "<b>Benzersizliği:</b> Tabanındaki beyaz, hidromanyezit içerikli <b>stromatolitler</b> yaşamın başlangıcına ışık tutabilir; Mars'taki karbonatlı kayaçlara benzer.",
+            "<b>Baskı:</b> Beyaz kumlu plajları ve temiz suyuyla yoğun turizm çevre sorunu riski doğurmuştur.",
+            "<b>Koruma:</b> “Özel Çevre Koruma Alanı” ilan edildi; kamera sistemi, ziyaretçi taşıma kapasitesi, seyir noktaları, atık yönetimi ve koruma amaçlı imar planlarıyla yerleşme baskısı sınırlandı.",
+          ] },
+        ],
+        oyunlar: [
+          { tip: "harita", harita: "turkiye", ad: "İlk Yerleşmeler Haritası", acik: "Sorulan höyük veya mağarayı haritada bul.", noktalar: ILK_YERLESMELER },
+          { tip: "sinifla", ad: "Hangi Kazı Alanı?", acik: "Bilgiyi doğru merkeze yerleştir.", kategoriler: ["Çatalhöyük", "Alacahöyük", "Göbeklitepe"], ogeler: [
+            { t: "Konya'nın Çumra ilçesinde", k: 0 }, { t: "Evlere damdaki delikten girilir", k: 0 }, { t: "2012'de UNESCO Dünya Miras Listesi'ne alındı", k: 0 }, { t: "18 yapı katı açığa çıkarıldı", k: 0 },
+            { t: "Hititlerin siyasi ve dinî merkezi", k: 1 }, { t: "Sfenksler ve kral mezarları", k: 1 }, { t: "Kazılar 1935'te başladı", k: 1 }, { t: "Çorum'da", k: 1 },
+            { t: "İlk tapınak", k: 2 }, { t: "Şanlıurfa'da, Örencik köyü yakınında", k: 2 }, { t: "Avcı-toplayıcı insanlar tarafından inşa edildi", k: 2 }, { t: "Kazı çalışmaları 1994'ten sonra başladı", k: 2 },
+          ] },
+          { tip: "eslestir", ad: "Höyük Nerede?", acik: "İlk yerleşmeyi bulunduğu ille eşleştir.", adet: 8, ciftler: [
+            ["Çatalhöyük", "Konya"], ["Alacahöyük", "Çorum"], ["Yassıhöyük", "Ankara"], ["Aşıklıhöyük", "Aksaray"], ["Arslantepe", "Malatya"], ["Kültepe", "Kayseri"], ["Yarımburgaz", "İstanbul"], ["Üçağızlı", "Hatay"], ["Göbeklitepe", "Şanlıurfa"],
+          ] },
+          { tip: "quiz", ad: "Türkiye'de Yerleşme Soruları", acik: "Dağılış, ilk yerleşmeler ve Salda Gölü.", sorular: [
+            { s: "Türkiye'de yerleşme yoğunluğu genel olarak hangi yönlerde azalır?", d: "Batıdan doğuya ve kıyıdan iç kesimlere doğru", y: ["Doğudan batıya ve içten kıyıya doğru", "Yalnızca güneyden kuzeye doğru", "Her yönde eşit dağılır"] },
+            { s: "Yıkılan yerleşmelerin kalıntılarının üst üste birikmesiyle oluşan yayvan tepelere ne denir?", d: "Höyük", y: ["Kurgan", "Mezra", "Kom"] },
+            { s: "Türkiye'de yerleşme olanaklarının kısa mesafelerde değişmesinin nedeni nedir?", d: "Arazinin yüksek ve engebeli olması", y: ["Her yerde aynı iklimin görülmesi", "Akarsuların bulunmaması", "Kıyıların çok uzun olması"] },
+            { s: "Hangisi Türkiye'deki en eski mağara yerleşmelerinden biridir?", d: "Beldibi (Antalya)", y: ["Alacahöyük (Çorum)", "Kültepe (Kayseri)", "Arslantepe (Malatya)"] },
+            { s: "Salda Gölü hangi ilimizdedir?", d: "Burdur", y: ["Isparta", "Denizli", "Antalya"] },
+            { s: "Salda Gölü'nü diğer göllerden ayıran en önemli özellik nedir?", d: "Tabanında hidromanyezit içerikli stromatolitlerin oluşması", y: ["Türkiye'nin en büyük gölü olması", "Suyunun tatlı ve sığ olması", "Bir krater gölü olması"] },
+            { s: "Salda Gölü'ndeki oluşumlar hangi gezegendeki kayaçlarla benzerlik gösterir?", d: "Mars", y: ["Venüs", "Jüpiter", "Merkür"] },
+            { s: "Salda Gölü'nü korumak için hangi statü ilan edilmiştir?", d: "Özel Çevre Koruma Alanı", y: ["Serbest Ticaret Bölgesi", "Organize Sanayi Bölgesi", "Turizm Gelişim Bölgesi"] },
+            { s: "Türkiye'de göç alarak alansal olarak genişleyen yerleşmelerin ortak özelliği nedir?", d: "Ekonomik faaliyetlerin gelişmiş olması", y: ["Yükseltinin fazla olması", "Ulaşımın kısıtlı olması", "Yağışın yetersiz olması"] },
+          ] },
+        ],
+      },
+      {
+        id: "yerlesme-fonksiyonlari", ad: "Yerleşmelerin Fonksiyonları", ikon: "🏙️", sayfa: "s. 130–137",
+        giris: "Bir yerleşmeyi var eden ve büyüten iş nedir: tarım mı, sanayi mi, turizm mi?",
+        bilgi: [
+          { b: "Fonksiyon nedir?", m: "Bir yerleşmenin oluşmasını ve varlığını sürdürmesini sağlayan ekonomik, sosyal ve kültürel amaçlı faktörler o yerleşmenin <b>fonksiyonlarıdır</b>. Fonksiyonlar zamanla değişebilir veya yenileri eklenebilir. Şehirlerde fonksiyon çeşitliliği kırlara göre fazladır. Gelişimde en baskın olan fonksiyona <b>hâkim fonksiyon</b> denir." },
+          { tip: "tablo", b: "Fonksiyonlar ve örnek yerleşmeler", genis: true, bas: ["Fonksiyon", "Dünyadan", "Türkiye'den"], sat: [
+            ["Tarım", "Minas Gerais (Brezilya), Lelystad (Hollanda)", "Çarşamba, Söke, Salihli, Dalyan"],
+            ["Madencilik", "Johannesburg (G. Afrika), Essen (Almanya)", "Ereğli (Zonguldak), Afşin-Elbistan, Maden (Elâzığ)"],
+            ["Sanayi", "Manchester, Tokyo, New York, Chicago", "Tuzla, Aliağa, Gebze, Gaziantep"],
+            ["Ticaret", "New York, Hong Kong, Marsilya, Hamburg", "Ataşehir (İstanbul), İnegöl (Bursa)"],
+            ["Yönetim", "Washington, Londra, Tokyo, Moskova", "Ankara"],
+            ["Sağlık", "Paris, Barcelona", "Afyonkarahisar, İstanbul, İzmir, Antalya, Adana, Ankara"],
+            ["Ulaşım", "Hava: Atlanta, Frankfurt. Deniz: Rotterdam, Marsilya. Demir yolu: Londra, Paris, Madrid. Kara: Berlin, Brüksel", "Hava: İstanbul. Deniz: İzmir, Mersin. Demir yolu: Eskişehir. Kara: Ankara, Konya"],
+            ["Turizm", "Paris, New York, Roma, Seul, Dubai, Lizbon, Madrid", "Çeşme, Bodrum, Kuşadası, Kemer"],
+            ["Eğitim ve kültürel", "Oxford, Harvard; Semerkant-Buhara", "Boğaziçi Üniversitesi; Konya, İstanbul"],
+            ["Askerî", "Brüksel", "Gölcük, Foça, Polatlı"],
+          ] },
+          { b: "Türkiye'de yönetim", l: [
+            "<b>Merkezî yönetim:</b> Başkent (Ankara) ve taşra (iller, ilçeler). İl en büyük idari birimdir; ilçe onun bir alt kademesidir.",
+            "<b>Yerel yönetim:</b> İl özel idaresi, belediyeler ve köyler; yöneticileri seçmenler seçer. En küçük yerel yönetim birimi <b>köydür</b>.",
+          ] },
+          { b: "Fonksiyonlar değişir", l: [
+            "<b>Adana:</b> Tarım şehriyken küçük sanayi işletmeleriyle sanayi şehrine dönüştü; ticaret, üniversiteler, sağlık tesisleri ve ulaşımla çok fonksiyonlu, bölgesel etkiye sahip bir merkez oldu.",
+            "<b>Eskişehir:</b> Üniversiteler ile turizm ve rekreasyon alanları sayesinde eğitim ve kültür <b>hâkim fonksiyon</b> hâline geldi.",
+          ] },
+        ],
+        oyunlar: [
+          { tip: "sinifla", ad: "Şehrin İşi Ne?", acik: "Yerleşmeyi öne çıkan fonksiyonuna göre yerleştir.", adet: 14, kategoriler: ["Tarım", "Madencilik", "Sanayi", "Turizm"], ogeler: [
+            { t: "Çarşamba (Samsun)", k: 0 }, { t: "Söke (Aydın)", k: 0 }, { t: "Salihli (Manisa)", k: 0 }, { t: "Minas Gerais (Brezilya)", k: 0 }, { t: "Lelystad (Hollanda)", k: 0 },
+            { t: "Johannesburg (Güney Afrika Cumhuriyeti)", k: 1 }, { t: "Essen (Almanya)", k: 1 }, { t: "Ereğli (Zonguldak)", k: 1 }, { t: "Afşin-Elbistan (Kahramanmaraş)", k: 1 },
+            { t: "Manchester (İngiltere)", k: 2 }, { t: "Chicago (ABD)", k: 2 }, { t: "Aliağa (İzmir)", k: 2 }, { t: "Gebze (Kocaeli)", k: 2 }, { t: "Tuzla (İstanbul)", k: 2 },
+            { t: "Roma (İtalya)", k: 3 }, { t: "Dubai (BAE)", k: 3 }, { t: "Çeşme (İzmir)", k: 3 }, { t: "Kuşadası (Aydın)", k: 3 }, { t: "Kemer (Antalya)", k: 3 },
+          ] },
+          { tip: "harita", harita: "turkiye", ad: "Fonksiyon Haritası", acik: "Sorulan fonksiyonla öne çıkan yerleşmeyi bul.", noktalar: FONKSIYON_TR },
+          { tip: "eslestir", ad: "Fonksiyon Tanımları", acik: "Fonksiyonu tanımıyla eşleştir.", adet: 7, ciftler: [
+            ["Tarım fonksiyonu", "Tarım, hayvancılık, balıkçılık, ormancılık gibi birincil faaliyetler"],
+            ["Madencilik fonksiyonu", "Minerallerin çıkarılması ve işletilmesi"],
+            ["Sanayi fonksiyonu", "Ham madde ve ara malların fabrikalarda yeni ürüne dönüştürülmesi"],
+            ["Ticaret fonksiyonu", "Kazanç amacıyla ürünlerin alınıp satılması"],
+            ["Yönetim fonksiyonu", "Meclis, bakanlıklar gibi birimlerde yürütülen idari işler"],
+            ["Ulaşım fonksiyonu", "İnsan ve yüklerin ulaşım sistemleriyle yer değiştirmesi"],
+            ["Turizm fonksiyonu", "Dinlenme, eğlenme, görme ve tanıma amaçlı seyahatler"],
+            ["Askerî fonksiyon", "Askerî tesis ve yönetim merkezlerindeki faaliyetler"],
+          ] },
+          { tip: "quiz", ad: "Fonksiyon Soruları", acik: "Hâkim fonksiyon, yönetim ve örnekler.", sorular: [
+            { s: "Bir yerleşmenin gelişiminde diğerlerine göre daha baskın olan fonksiyona ne denir?", d: "Hâkim fonksiyon", y: ["Geçici fonksiyon", "Yerel fonksiyon", "Taşra fonksiyonu"] },
+            { s: "Yönetim fonksiyonuna sahip yerleşmeler genellikle hangileridir?", d: "Ülkelerin başkentleri", y: ["Liman şehirleri", "Maden kasabaları", "Yayla yerleşmeleri"] },
+            { s: "Türkiye'de en küçük yerel yönetim birimi hangisidir?", d: "Köy", y: ["İlçe", "İl özel idaresi", "Belediye"] },
+            { s: "Türkiye'de merkezî yönetimin en büyük idari birimi hangisidir?", d: "İl", y: ["İlçe", "Köy", "Belediye"] },
+            { s: "Adana'nın fonksiyonları zaman içinde hangi sırayla gelişmiştir?", d: "Önce tarım, sonra sanayi ve ticaret, ardından çok sayıda fonksiyon", y: ["Önce turizm, sonra madencilik", "Önce askerî, sonra tarım", "Fonksiyonları hiç değişmemiştir"] },
+            { s: "Eskişehir'de hâkim fonksiyon hangisidir?", d: "Eğitim ve kültür", y: ["Madencilik", "Askerî", "Deniz yolu ulaşımı"] },
+            { s: "Hangisi yerel yönetim birimlerinden biri değildir?", d: "İlçe", y: ["Belediye", "Köy", "İl özel idaresi"], a: "İl ve ilçeler merkezî yönetimin taşra teşkilatıdır." },
+            { s: "Petrolün bulunup işletilmesiyle madencilik fonksiyonu kazanan yerleşme hangisidir?", d: "Batman", y: ["Giresun", "Muğla", "Ankara"] },
+            { s: "Fonksiyon çeşitliliği için hangisi doğrudur?", d: "Şehir yerleşmelerinde kır yerleşmelerine göre daha fazladır", y: ["Kır yerleşmelerinde daha fazladır", "Her yerleşmede aynıdır", "Yalnızca başkentlerde görülür"] },
+            { s: "Tarım fonksiyonu ön planda olan bir yerleşmede maden işleme tesisi açılırsa ne olur?", d: "Yerleşmenin fonksiyonlarına yenisi eklenir", y: ["Yerleşme köy altı yerleşmesine dönüşür", "Tarım fonksiyonu yasaklanır", "Yerleşmenin fonksiyonu kalmaz"] },
+            { s: "Hangisi hava yolu ulaşımıyla öne çıkan yerleşmelerdendir?", d: "Atlanta", y: ["Rotterdam", "Essen", "Lelystad"] },
+          ] },
+        ],
+      },
+    ],
+  };
+
+  /* ============================================================ 5 */
+  U[4] = {
+    ad: "Ekonomik Faaliyetler ve Etkileri",
+    konular: [
+      {
+        id: "ekonomik-sektorler", ad: "Ekonomik Faaliyetlerin Özellikleri", ikon: "🏭", sayfa: "s. 145–152",
+        giris: "Tarladan yönetim kuruluna: Ekonomik faaliyetler beş sektörde toplanır.",
+        bilgi: [
+          { b: "Sınıflandırmanın ölçütü", m: "Faaliyetler sektörlere, <b>sahip oldukları özelliğe</b> göre ayrılır. İlk sınıflandırma 1940'lı yıllarda yapıldı: tarım (birincil), sanayi (ikincil), hizmet (üçüncül). Son 30 yılda sanayiden hizmete doğru yapısal dönüşüm yaşandı; hizmet sektörü kendi içinde bölündü ve bugün faaliyetler <b>beş sektörde</b> ele alınıyor." },
+          { tip: "tablo", b: "Beş sektör", genis: true, bas: ["Sektör", "Ne yapar?", "Faaliyetler"], sat: [
+            ["Birincil", "Temel maddeleri doğrudan veya dolaylı olarak doğal ortamdan elde eder", "Tarım, hayvancılık, balıkçılık, ormancılık, madencilik"],
+            ["İkincil", "Ham maddeyi ve yarı işlenmiş maddeyi kullanılabilir ürüne dönüştürür", "Sanayi (endüstri), enerji üretimi, inşaat"],
+            ["Üçüncül (hizmet)", "İnsanların ihtiyaç duyduğu hizmetleri sunar", "Ticaret, eğitim, sağlık, güvenlik, hukuk, büro, finans, ulaşım, iletişim, turizm"],
+            ["Dördüncül", "Bilgi ve enformasyon işler", "Yazılım ve donanım hizmetleri, CBS, grafik tasarım, reklam yayıncılığı, piyasa araştırmaları, AR-GE danışmanlığı, bilişim ve ağ uzmanlığı"],
+            ["Beşincil", "Yüksek seviyede karar verir", "Üst düzey yöneticiler, hükûmet yetkilileri, bilim insanları ve araştırmacıların karar ve çalışmaları"],
+          ] },
+          { b: "Birincil ve ikincil sektörden notlar", l: [
+            "<b>Hayvancılık:</b> Büyükbaş, küçükbaş, kümes hayvanları, ipek böceği ve arıdan ürün elde etme.",
+            "<b>Sanayi:</b> Atölye tipi hafif sanayiden ağır sanayiye uzanır. Örnek: pamuk → iplik → kumaş → konfeksiyon.",
+            "<b>Enerji üretimi:</b> Akarsulardan hidroelektrik; sıcak sulardan jeotermal; petrol, taş kömürü ve doğal gazdan termik; uranyum ve toryumdan nükleer enerji. Güneş ve rüzgâr da bu gruptadır.",
+            "<b>İnşaat:</b> Barınma, ulaşım, sanayi, enerji gibi faaliyetlerin altyapısı için her türlü yapının yapılması.",
+          ] },
+          { b: "Üçüncül sektörden notlar", l: [
+            "İnsan gücüne ihtiyaç fazla olduğu için pek çok ülkede çok sayıda kişi bu sektörde çalışır.",
+            "<b>Ticaret:</b> Genel ağla birlikte <b>e-ticaret</b> yaygınlaşmıştır.",
+            "<b>Finans:</b> Bankacılık, sigortacılık, borsa. Güçlü ve güvenilir finans sistemi daha fazla yatırım çeker.",
+            "<b>Meslekler:</b> Öğretmen, doktor, polis, savcı, avukat, memur, satış elemanı, şoför, otel ve banka çalışanları.",
+          ] },
+          { b: "Beşincil sektörün ayırt edici yanı", m: "Geleceğe yönelik, <b>uzun vadeli etkileri olan stratejik kararlar</b> alır. Çalışanları genellikle yüksek eğitimlidir: ekonomi politikalarını belirleyen yöneticiler, bilimsel araştırmalara yön veren akademisyenler, küresel şirket CEO'ları, uluslararası kuruluş liderleri. Sürdürülebilir kalkınma, iklim değişikliği ve küresel sağlık politikalarında kritik rol oynar." },
+        ],
+        oyunlar: [
+          { tip: "sinifla", ad: "Hangi Sektör?", acik: "Faaliyeti doğru ekonomik sektöre yerleştir.", adet: 14, kategoriler: ["Birincil", "İkincil", "Üçüncül", "Dördüncül", "Beşincil"], ogeler: [
+            { t: "Tarım", k: 0 }, { t: "Hayvancılık", k: 0 }, { t: "Balıkçılık", k: 0 }, { t: "Ormancılık", k: 0 }, { t: "Madencilik", k: 0 },
+            { t: "Sanayi", k: 1 }, { t: "Enerji üretimi", k: 1 }, { t: "İnşaat", k: 1 },
+            { t: "Ticaret", k: 2 }, { t: "Eğitim", k: 2 }, { t: "Sağlık", k: 2 }, { t: "Güvenlik", k: 2 }, { t: "Turizm", k: 2 }, { t: "Ulaşım", k: 2 }, { t: "Bankacılık ve sigortacılık", k: 2 },
+            { t: "Yazılım hizmetleri", k: 3 }, { t: "Coğrafi bilgi sistemleri (CBS)", k: 3 }, { t: "Grafik tasarım", k: 3 }, { t: "Reklam yayıncılığı", k: 3 }, { t: "Bilişim ve ağ uzmanlığı", k: 3 },
+            { t: "Yönetim kurulu başkanı", k: 4 }, { t: "Küresel şirket CEO'su", k: 4 }, { t: "Ülkenin ekonomi politikasını belirleyen yönetici", k: 4 }, { t: "Uluslararası kuruluş lideri", k: 4 },
+          ] },
+          { tip: "eslestir", ad: "Sektör Tanımları", acik: "Sektörü ayırt edici özelliğiyle eşleştir.", ciftler: [
+            ["Birincil sektör", "Temel maddelerin doğal ortamdan elde edilmesi"],
+            ["İkincil sektör", "Ham maddenin işlenerek kullanılabilir ürüne dönüştürülmesi"],
+            ["Üçüncül sektör", "Ulaşım, sağlık, eğitim gibi hizmetlerin sunulması"],
+            ["Dördüncül sektör", "Bilgi ve enformasyon işleme"],
+            ["Beşincil sektör", "Üst düzey karar verme ve yönetme"],
+          ] },
+          { tip: "eslestir", ad: "Enerji Nereden?", acik: "Kaynağı elde edilen enerji türüyle eşleştir.", ciftler: [
+            ["Akarsular", "Hidroelektrik enerji"], ["Sıcak su kaynakları", "Jeotermal enerji"], ["Petrol, taş kömürü, doğal gaz", "Termik enerji"], ["Uranyum ve toryum", "Nükleer enerji"],
+          ] },
+          { tip: "quiz", ad: "Sektör Soruları", acik: "Ekonomik faaliyetlerin özellikleri.", sorular: [
+            { s: "Ekonomik faaliyetlerin sektörlere göre sınıflandırılmasında belirleyici ölçüt nedir?", d: "Yürütülen ekonomik faaliyetin özelliği", y: ["Çalışanların elde ettiği kazanç", "Faaliyette çalışan kişi sayısı", "Faaliyetin GSYİH'ye katkısı"] },
+            { s: "Ekonomik faaliyetlerin sektörlere göre ilk sınıflandırması ne zaman yapılmıştır?", d: "1940'lı yıllarda", y: ["1820'li yıllarda", "1990'lı yıllarda", "2010'lu yıllarda"] },
+            { s: "İlk sınıflandırmada üçüncül faaliyet olarak hangisi belirlenmiştir?", d: "Hizmet", y: ["Sanayi", "Tarım", "Madencilik"] },
+            { s: "Dünyada son 30 yılda yaşanan yapısal dönüşüm hangi yöndedir?", d: "Sanayiden hizmet sektörüne doğru", y: ["Hizmetten tarıma doğru", "Sanayiden tarıma doğru", "Hizmetten madenciliğe doğru"] },
+            { s: "Madencilik hangi sektörde yer alır?", d: "Birincil", y: ["İkincil", "Üçüncül", "Dördüncül"], a: "Maden, doğal ortamdan temin edilen temel maddelerdendir." },
+            { s: "Pamuğun ipliğe, kumaşa ve konfeksiyon ürününe dönüştürülmesi hangi faaliyete örnektir?", d: "Sanayi", y: ["Tarım", "Ticaret", "Finans"] },
+            { s: "Güneş ve rüzgârdan elektrik üretimi hangi sektördedir?", d: "İkincil", y: ["Birincil", "Üçüncül", "Beşincil"] },
+            { s: "Hizmet sektörü olarak da adlandırılan sektör hangisidir?", d: "Üçüncül", y: ["Birincil", "İkincil", "Beşincil"] },
+            { s: "Beşincil sektörün en önemli özelliği nedir?", d: "Geleceğe yönelik kararlar alması ve toplumun gelişimine yön vermesi", y: ["Ham maddeyi doğadan çıkarması", "En çok kişiyi istihdam etmesi", "Yalnızca el emeğine dayanması"] },
+            { s: "Güçlü ve güvenilir bir finans sistemine sahip ülkeler için hangisi söylenir?", d: "Diğer ülkelere göre daha fazla yatırım çekebilirler", y: ["Tarımda çalışan oranı çok yüksektir", "Enerji üretmezler", "Dış ticaret yapmazlar"] },
+            { s: "Hangisi dördüncül sektördeki faaliyetlerden biridir?", d: "Piyasa araştırmaları", y: ["Ormancılık", "İnşaat", "Balıkçılık"] },
+          ] },
+        ],
+      },
+      {
+        id: "sektorler-gelismislik", ad: "Ekonomik Sektörler ve Gelişmişlik", ikon: "📊", sayfa: "s. 153–156",
+        giris: "Bir ülkede kim hangi sektörde çalışıyor? Cevap, gelişmişlik hakkında çok şey söyler.",
+        bilgi: [
+          { b: "Temel ilişki", m: "Çalışan nüfusun sektörlere dağılışı ile ülkelerin gelişmişlik seviyesi arasında güçlü bir ilişki vardır. İstatistiklerde <b>dördüncül ve beşincil sektör verileri üçüncül sektöre dâhil edilir</b>. <b>GSYİH</b> (gayrisafi yurt içi hasıla): Belirli bir sürede (genellikle 1 yıl) bir ülkenin sınırları içinde üretilen bütün mal ve hizmetlerin piyasa fiyatlarıyla değeridir." },
+          { tip: "tablo", b: "Gelişmiş ve az gelişmiş ülkeler", genis: true, bas: ["Özellik", "Gelişmiş", "Az gelişmiş"], sat: [
+            ["Birincil sektörde çalışan yüzdesi", "Düşük", "Yüksek"],
+            ["İkincil ve üçüncül sektörde çalışan yüzdesi", "Yüksek", "Düşük"],
+            ["Kişi başına millî gelir", "Yüksek", "Düşük"],
+            ["Dış ticaret", "Ham madde alır, işlenmiş madde satar", "Ham madde satar, işlenmiş madde alır"],
+            ["Kişi başına enerji ve gıda tüketimi", "Fazla", "Az"],
+            ["Nüfus artış hızı", "Düşük", "Yüksek"],
+            ["Beklenen yaşam süresi", "Uzun", "Kısa"],
+            ["Kentli nüfus ve okuryazar yüzdesi", "Yüksek", "Düşük"],
+          ] },
+          { tip: "tablo", b: "Çalışan nüfusun sektörlere dağılımı (%, 2025)", bas: ["Ülke", "Tarım", "Sanayi", "Hizmet"], sat: [
+            ["İtalya", "3,6", "26,6", "69,8"], ["Kanada", "1,3", "19,2", "79,5"], ["Belçika", "1,1", "19,4", "79,5"], ["ABD", "1,6", "19,3", "79,1"],
+            ["Zambiya", "55,4", "9,9", "34,7"], ["Çad", "69,1", "9,6", "21,3"], ["Uganda", "65,9", "7,1", "27"],
+          ] },
+          { tip: "tablo", b: "Sektörlerin GSYİH içindeki payı (%, 2025)", bas: ["Ülke", "Birincil", "İkincil", "Üçüncül"], sat: [
+            ["Kanada", "1,9", "24,8", "73,3"], ["Belçika", "0,9", "20,5", "78,6"], ["ABD", "1", "18", "81"], ["Çad", "34,2", "41,6", "24,2"], ["Uganda", "25,5", "28,5", "46"],
+          ] },
+          { b: "Katma değer", m: "Birincil sektör ürünlerinin katma değeri genellikle düşüktür; bu yüzden bu sektörün GSYİH'deki payı diğerlerine göre düşük kalır. ABD, Almanya, İngiltere, İsviçre ve Japonya gibi gelişmiş ülkelerde birincil sektörün GSYİH payı <b>düşük</b>; Kamerun, Gana, Bhutan, Ruanda ve Nijer gibi az gelişmiş ülkelerde <b>yüksektir</b>." },
+          { tip: "harita", b: "Kitapta örnek verilen ülkelerden bazıları", harita: "dunya", etiket: true, noktalar: duz(GELISMISLIK) },
+        ],
+        oyunlar: [
+          { tip: "sinifla", ad: "Gelişmiş mi, Az Gelişmiş mi?", acik: "Özelliği doğru ülke grubuna yerleştir.", kategoriler: ["Gelişmiş ülke", "Az gelişmiş ülke"], ogeler: [
+            { t: "Birincil sektörde çalışanların yüzdesi düşük", k: 0 }, { t: "Ham madde alır, işlenmiş madde satar", k: 0 }, { t: "Kişi başına enerji tüketimi fazla", k: 0 }, { t: "Beklenen yaşam süresi uzun", k: 0 }, { t: "Kentli nüfus yüzdesi yüksek", k: 0 }, { t: "Nüfus artış hızı düşük", k: 0 }, { t: "Çalışanların %79,5'i hizmet sektöründe (Kanada)", k: 0 },
+            { t: "Birincil sektörde çalışanların yüzdesi yüksek", k: 1 }, { t: "Ham madde satar, işlenmiş madde alır", k: 1 }, { t: "Kişi başına gıda tüketimi az", k: 1 }, { t: "Okuryazar yüzdesi düşük", k: 1 }, { t: "Nüfus artış hızı yüksek", k: 1 }, { t: "Beklenen yaşam süresi kısa", k: 1 }, { t: "Çalışanların %69,1'i tarımda (Çad)", k: 1 },
+          ] },
+          { tip: "harita", harita: "dunya", ad: "Gelişmişlik Haritası", acik: "Verisi veya özelliği verilen ülkeyi dünya haritasında bul.", noktalar: GELISMISLIK },
+          { tip: "quiz", ad: "Grafik Okuma", acik: "Tablolardaki verileri yorumla.", sorular: [
+            { s: "İstatistiklerde dördüncül ve beşincil sektör verileri hangi sektöre dâhil edilir?", d: "Üçüncül", y: ["Birincil", "İkincil", "Hiçbirine; ayrı gösterilir"] },
+            { s: "Bir ülkenin sınırları içinde bir yılda üretilen bütün mal ve hizmetlerin piyasa değerine ne denir?", d: "Gayrisafi yurt içi hasıla (GSYİH)", y: ["İstihdam", "Katma değer", "Dış ticaret dengesi"] },
+            { s: "İtalya'da çalışan nüfusun en büyük bölümü hangi sektördedir (2025)?", d: "Hizmet (%69,8)", y: ["Tarım (%69,8)", "Sanayi (%69,8)", "Sektörlere eşit dağılır"] },
+            { s: "Zambiya'da çalışan nüfusun yarıdan fazlası hangi sektördedir (2025)?", d: "Tarım (%55,4)", y: ["Sanayi (%55,4)", "Hizmet (%55,4)", "Hiçbiri yarıyı geçmez"] },
+            { s: "Çad'da çalışanların %69,1'i tarımdadır; tarımın GSYİH içindeki payı ise %34,2'dir. Bu neyi gösterir?", d: "Tarım ürünlerinin katma değerinin düşük olduğunu", y: ["Tarımın en kazançlı sektör olduğunu", "Çad'ın gelişmiş bir ülke olduğunu", "Tarımda hiç üretim yapılmadığını"] },
+            { s: "Birincil sektörün GSYİH içindeki payı gelişmiş ülkelerde neden düşüktür?", d: "Bu sektörün ürünlerinin katma değeri genellikle düşük olduğu için", y: ["Bu ülkelerde hiç tarım yapılmadığı için", "Nüfus çok az olduğu için", "Maden bulunmadığı için"] },
+            { s: "Hangisi birincil sektörün GSYİH payı yüksek olan ülkelerden biridir?", d: "Nijer", y: ["Japonya", "İsviçre", "Almanya"] },
+            { s: "Uganda'da çalışanların %65,9'u birincil sektördedir. Bu ülke için hangisi beklenir?", d: "Ham madde satıp işlenmiş madde alması", y: ["Kişi başına millî gelirin çok yüksek olması", "Nüfus artış hızının çok düşük olması", "Kentli nüfus yüzdesinin çok yüksek olması"] },
+            { s: "Kanada ile Çad karşılaştırıldığında hangisi doğrudur?", d: "Kanada'da hizmette, Çad'da tarımda çalışanların payı daha yüksektir", y: ["İkisinde de çalışanların çoğu tarımdadır", "İkisinde de çalışanların çoğu sanayidedir", "Çad'da hizmette çalışanların payı Kanada'dan yüksektir"] },
+          ] },
+        ],
+      },
+      {
+        id: "turkiye-ekonomi-sektorler", ad: "Türkiye Ekonomisinin Sektörel Dağılımı", ikon: "🇹🇷", sayfa: "s. 157–161",
+        giris: "1990'da çalışanların neredeyse yarısı tarımdaydı; bugün çoğunluk hizmet sektöründe.",
+        bilgi: [
+          { b: "Ekonomi politikalarının seyri", l: [
+            "<b>1923:</b> İlk ekonomi politikaları <b>İzmir İktisat Kongresi</b> ile şekillendi; liberal bir model benimsendi. Ardından imzalanan Lozan Antlaşması'nın ticari hükümleri de belirleyici oldu.",
+            "<b>1929 Dünya Ekonomik Bunalımı ve İkinci Dünya Savaşı:</b> Devletçi politikalar uygulandı.",
+            "<b>İkinci Dünya Savaşı sonrası:</b> Yeniden liberal politikalara geçildi.",
+            "<b>1980'li yıllardan itibaren:</b> İhracat odaklı yeni ekonomi modeli.",
+          ] },
+          { tip: "tablo", b: "Türkiye'de çalışan nüfusun sektörlere dağılımı (%)", bas: ["Yıl", "Birincil (tarım)", "İkincil (sanayi)", "Üçüncül (hizmet)"], sat: [
+            ["1990", "46,8", "20,3", "32,9"], ["2018", "18,4", "26,7", "54,9"], ["2025", "14,6", "27,6", "57,8"],
+          ] },
+          { b: "Tablo ne anlatıyor?", m: "Birincil sektörde çalışanların payı hızla <b>azalmış</b>, ikincil ve özellikle üçüncül sektörün payı <b>artmıştır</b>. Türkiye'nin dağılımı giderek gelişmiş ülkelerin yapısına yaklaşmaktadır. Sektörlerin istihdam ve GSYİH verilerine <b>TÜİK</b> (Türkiye İstatistik Kurumu) üzerinden ulaşılır." },
+          { tip: "tablo", b: "İmalat sanayisi satışlarının teknoloji düzeyine göre dağılımı (%)", genis: true, bas: ["Yıl", "Düşük", "Düşük-orta", "Orta-yüksek", "Yüksek"], sat: [
+            ["2020", "36,5", "32,9", "27,1", "3,5"], ["2021", "34,1", "36,7", "26,1", "3,1"], ["2022", "33,4", "39", "25,8", "2,8"], ["2023", "33,2", "35,3", "28,1", "3,4"], ["2024", "34,4", "34", "28,1", "3,5"],
+          ] },
+        ],
+        oyunlar: [
+          { tip: "sirala", ad: "Ekonomi Politikaları Zaman Çizelgesi", acik: "Gelişmeleri eskiden yeniye sırala.", sira: [
+            "İzmir İktisat Kongresi ile liberal modelin benimsenmesi",
+            "Lozan Antlaşması'nın ticari hükümleri",
+            "1929 Dünya Ekonomik Bunalımı ile devletçi politikalar",
+            "İkinci Dünya Savaşı sonrası yeniden liberal politikalar",
+            "1980'li yıllarda ihracat odaklı modele geçiş",
+          ] },
+          { tip: "eslestir", ad: "Yıl ve Oran", acik: "Veriyi doğru oranla eşleştir.", ciftler: [
+            ["1990'da birincil sektörün payı", "%46,8"], ["1990'da üçüncül sektörün payı", "%32,9"], ["2018'de birincil sektörün payı", "%18,4"],
+            ["2018'de üçüncül sektörün payı", "%54,9"], ["2025'te birincil sektörün payı", "%14,6"], ["2025'te ikincil sektörün payı", "%27,6"], ["2025'te üçüncül sektörün payı", "%57,8"],
+          ] },
+          { tip: "quiz", ad: "Türkiye Ekonomisi Soruları", acik: "Politikalar ve sektörel değişim.", sorular: [
+            { s: "Türkiye'nin ilk ekonomi politikaları hangi kongreyle şekillenmiştir?", d: "İzmir İktisat Kongresi", y: ["Sivas Kongresi", "Erzurum Kongresi", "Berlin Kongresi"] },
+            { s: "Türkiye'de devletçi ekonomi politikalarının uygulanmasına yol açan gelişmeler hangileridir?", d: "1929 Dünya Ekonomik Bunalımı ve İkinci Dünya Savaşı", y: ["Sanayi Devrimi ve Fransız İhtilali", "Lozan Antlaşması ve Cumhuriyet'in ilanı", "1980'lerdeki ihracat atılımı"] },
+            { s: "Türkiye 1980'li yıllardan itibaren hangi ekonomi modeline geçmiştir?", d: "İhracat odaklı model", y: ["Tümüyle devletçi model", "Dışa kapalı tarım modeli", "Takas ekonomisi"] },
+            { s: "1990'dan 2025'e Türkiye'de birincil sektörde çalışanların payı nasıl değişmiştir?", d: "%46,8'den %14,6'ya düşmüştür", y: ["%14,6'dan %46,8'e çıkmıştır", "Hiç değişmemiştir", "%32,9'dan %57,8'e çıkmıştır"] },
+            { s: "2025 verilerine göre Türkiye'de en çok çalışanın bulunduğu sektör hangisidir?", d: "Üçüncül sektör", y: ["Birincil sektör", "İkincil sektör", "Üçü birbirine eşittir"] },
+            { s: "1990'da Türkiye'de en çok çalışanın bulunduğu sektör hangisiydi?", d: "Birincil sektör", y: ["İkincil sektör", "Üçüncül sektör", "Dördüncül sektör"] },
+            { s: "Türkiye'de sektörlerin istihdam ve GSYİH verileri hangi kurumdan temin edilir?", d: "TÜİK", y: ["AFAD", "MTA", "TOKİ"] },
+            { s: "2024'te Türkiye'de imalat sanayisi satışlarında yüksek teknolojili ürünlerin payı yaklaşık ne kadardır?", d: "%3,5", y: ["%28,1", "%34,4", "%57,8"] },
+            { s: "Türkiye'nin sektörel dağılımındaki değişim nasıl yorumlanabilir?", d: "Dağılım, gelişmiş ülkelerin yapısına yaklaşmaktadır", y: ["Türkiye tarım toplumuna dönüşmektedir", "Hizmet sektörü önemini yitirmektedir", "Sanayide çalışanların payı sıfırlanmıştır"] },
+          ] },
+        ],
+      },
+    ],
+  };
+
+  /* ============================================================ 6 */
+  U[5] = {
+    ad: "Afetler ve Sürdürülebilir Çevre",
+    konular: [
+      {
+        id: "afet-iyi-uygulamalar", ad: "Afetlerle Mücadelede İyi Uygulama Örnekleri", ikon: "🚨", sayfa: "s. 171–179",
+        giris: "Aynı büyüklükte afet, hazırlıklı ve hazırlıksız toplumda aynı sonucu doğurmaz.",
+        bilgi: [
+          { b: "İki deprem, iki sonuç", l: [
+            "<b>2015 Şili (Coquimbo yakınları):</b> Büyüklük 8,3; derinlik 22,4 km. Heyelanlar ve 4,5 metreyi aşan tsunami dalgaları oluştu. 179 ev yıkıldı, <b>13 kişi</b> hayatını kaybetti.",
+            "<b>2003 Bem (İran):</b> Büyüklük 6,6; derinlik 8 km. Tarihî Bem Kalesi ve binaların yaklaşık %80'i yıkıldı; yaklaşık <b>26 bin kişi</b> hayatını kaybetti, 90 binden fazla kişi evsiz kaldı.",
+          ], m: "Daha büyük depremde kaybın çok daha az olması, afetle mücadele stratejilerinin önemini gösterir." },
+          { b: "Afetler dünyada dengeli dağılmaz", l: [
+            "Güneydoğu Asya: deprem, tsunami, volkanik püskürmeler", "Güney Asya: su baskınları", "Orta Amerika: kasırgalar", "Kuzey Afrika: kuraklık", "Akdeniz çevresi: orman yangınları, deprem ve heyelanlar",
+          ] },
+          { b: "Zararı azaltmak mı, afeti önlemek mi?", l: [
+            "<b>Önlenemeyen afetler</b> (deprem, tsunami, kasırga): Zararı en aza indirme ön plandadır — erken uyarı sistemleri, yıkımı azaltacak mimari, doğru yer seçimi.",
+            "<b>Önlenebilen afetler</b> (su baskını, heyelan, orman yangını, kuraklık, salgın): Afetin gerçekleşmesini önleme ön plandadır — dere yatağı ıslahı, dik yamaçlara istinat duvarı, yangın uyarı ve müdahale sistemleri.",
+          ] },
+          { tip: "tablo", b: "Büyük afetler ve alınan önlemler", genis: true, bas: ["Afet", "Ne oldu?", "Başlıca önlemler"], sat: [
+            ["Katie Kasırgası (Oklahoma, ABD, 2023)", "Hızı saatte 200–210 km; 24 ölü, 237 yaralı", "Erken uyarı, tahliye, yer altı sığınakları"],
+            ["Rio Grande do Sul su baskını (Brezilya, 2024)", "158 ölü, 88 kayıp; 2 milyon 300 bin kişi etkilendi", "Akarsu yatakları ve drenaj kanallarının ıslahı, yatağa imar yasağı, erken uyarı ve tahliye"],
+            ["Petropolis heyelanı (Brezilya, 2022)", "Şiddetli yağış sonrası; 223 ölü, 121 kayıp", "Sağlam istinat duvarları, riskli yerleşmelerin taşınması"],
+            ["Töhoku depremi ve tsunamisi (Japonya, 2011)", "Büyüklük 9,1; yaklaşık 6 dakika; 35–40 m'ye varan dalgalar; 19.759 ölü", "Sağlam zemin, dayanıklı mimari, tsunami erken uyarısı, halk eğitimi"],
+            ["Fukushima Daiichi nükleer kazası (Japonya, 2011)", "Tsunami sonrası santralde hidrojen patlaması", "Santralleri deprem riski düşük yerlere kurma, tsunami erken uyarısı, hızlı tahliye"],
+            ["Muğla orman yangınları (Türkiye, 2021)", "29 Temmuz–6 Ağustos; yaklaşık 9 bin hektar orman zarar gördü", "Yangın uyarı sistemleri, hızlı müdahale ekipleri, riskli faaliyetlerin yasaklanması"],
+          ] },
+          { tip: "harita", b: "Kitapta ele alınan afetler ve uygulamalar", harita: "dunya", etiket: true, noktalar: duz(AFETLER) },
+          { b: "Afet yönetimi ve iyi uygulamalar", l: [
+            "<b>Afet öncesi:</b> risk ve zarar azaltma, hazırlık. <b>Afet esnası ve sonrası:</b> müdahale ve iyileştirme. Yetkililer en çok afet öncesi çalışmalara yoğunlaşır.",
+            "Afetler, <b>yeşil vatan</b> olarak adlandırılan doğal ortama da büyük zarar verir.",
+            "<b>Gaziantep Risk Haritası:</b> İtfaiyenin CBS tabanlı sistemi; tüm olaylar ilçe ve mahalle bazında haritaya işlenir. Türkiye'de ilk kez uygulanmıştır; 30.000'e yakın olay girilmiştir.",
+            "<b>#weResilient (Potenza, İtalya):</b> “Dirençlilik” kavramını bölgesel kalkınma politikalarına yapısal olarak dâhil eden, çok paydaşlı ve topluluk odaklı strateji. Her türlü doğal ve insan kaynaklı afeti kapsar.",
+          ] },
+        ],
+        oyunlar: [
+          { tip: "harita", harita: "dunya", ad: "Afetler Haritası", acik: "Sorulan afetin veya uygulamanın yerini dünya haritasında bul.", noktalar: AFETLER },
+          { tip: "eslestir", ad: "Afet ve Önlem", acik: "Afet türünü kitapta öne çıkan önlemle eşleştir.", ciftler: [
+            ["Kasırga", "Erken uyarı, tahliye ve yer altı sığınakları"],
+            ["Su baskını", "Akarsu yataklarının ıslahı ve yatağa imarın yasaklanması"],
+            ["Heyelan", "Dik yamaçlara sağlam istinat duvarları"],
+            ["Tsunami", "Tsunami erken uyarı sistemi ve hızlı tahliye"],
+            ["Orman yangını", "Yangın uyarı sistemleri ve hızlı müdahale ekipleri"],
+            ["Deprem", "Sağlam zeminde yer seçimi ve depreme dayanıklı mimari"],
+          ] },
+          { tip: "sinifla", ad: "Önle ya da Zararı Azalt", acik: "Afet için hangi yaklaşım ön plandadır?", kategoriler: ["Zararı en aza indirme ön planda", "Afeti önleme ön planda"], ogeler: [
+            { t: "Deprem", k: 0 }, { t: "Tsunami", k: 0 }, { t: "Kasırga", k: 0 },
+            { t: "Su baskını", k: 1 }, { t: "Heyelan", k: 1 }, { t: "Orman yangını", k: 1 }, { t: "Kuraklık", k: 1 }, { t: "Salgın", k: 1 },
+          ] },
+          { tip: "quiz", ad: "İyi Uygulama Soruları", acik: "Örnek olaylar ve afet yönetimi.", sorular: [
+            { s: "2015 Şili depremi (8,3) ile 2003 Bem depremi (6,6) karşılaştırıldığında hangisi doğrudur?", d: "Daha büyük olan Şili depreminde can kaybı çok daha azdır", y: ["Bem depremi daha büyüktür", "İki depremde can kaybı eşittir", "Şili depreminde tsunami oluşmamıştır"] },
+            { s: "Hangi bölgede kasırgalar daha çok gerçekleşir?", d: "Orta Amerika", y: ["Kuzey Afrika", "Akdeniz çevresi", "Güney Asya"] },
+            { s: "Kuzey Afrika'da daha çok görülen afet hangisidir?", d: "Kuraklık", y: ["Tsunami", "Kasırga", "Volkanik püskürme"] },
+            { s: "Afet yönetiminde afet öncesi çalışmalar hangileridir?", d: "Risk ve zarar azaltma ile hazırlık", y: ["Müdahale ve iyileştirme", "Yalnızca arama-kurtarma", "Yalnızca hasar tespiti"] },
+            { s: "Gaziantep Risk Haritası hangi teknolojiye dayanır?", d: "Coğrafi bilgi sistemi (CBS)", y: ["Nükleer enerji", "Sismograf ağı", "Uydu telefonu"] },
+            { s: "Gaziantep Risk Haritası'nı hangi birim tasarlamıştır?", d: "Büyükşehir Belediyesi İtfaiye Dairesi Başkanlığı", y: ["Kandilli Rasathanesi", "OECD", "TÜRKSOY"] },
+            { s: "#weResilient stratejisi nerede uygulanmıştır?", d: "Potenza (İtalya)", y: ["Kobe (Japonya)", "Lizbon (Portekiz)", "Oklahoma (ABD)"] },
+            { s: "#weResilient stratejisinin temel hedefi nedir?", d: "Dirençlilik kavramını bölgesel kalkınma politikalarına yapısal olarak dâhil etmek", y: ["Yalnızca deprem sonrası enkaz kaldırmak", "Nükleer santral kurmak", "Orman alanlarını imara açmak"] },
+            { s: "Fukushima Daiichi kazası hangi olayın ardından yaşanmıştır?", d: "Depremin tetiklediği tsunaminin", y: ["Orman yangınının", "Kasırganın", "Heyelanın"] },
+            { s: "Bitki ve hayvan varlığının büyük kısmını barındıran doğal ortam kitapta nasıl adlandırılır?", d: "Yeşil vatan", y: ["Mavi vatan", "Kültür ocağı", "Yaşam alanı"] },
+            { s: "2022 Petropolis heyelanını ne tetiklemiştir?", d: "Şiddetli yağışlar", y: ["Deprem", "Volkanik püskürme", "Orman yangını"] },
+          ] },
+        ],
+      },
+      {
+        id: "direncli-yasam-alanlari", ad: "Afetlere Karşı Dirençli Yaşam Alanları", ikon: "🛡️", sayfa: "s. 180–184",
+        giris: "Dirençli şehir: şoku azaltan, hızla toparlanan ve değişime uyum sağlayan şehir.",
+        bilgi: [
+          { b: "Yaşam alanı ve direnç", m: "İnsanların ve kentlerin yaşamlarını sürdürmek için gereksinim duydukları alana <b>yaşam alanı</b> denir. Hızlı şehirleşme; plansız yapılaşma, artan su ihtiyacı, yetersiz ulaşım, tarım alanlarının ve doğal bitki örtüsünün yok edilmesi gibi sorunlar doğurur. <b>Direnç</b>, şehirlerin çevresel risklerle mücadele edebilme kapasitesidir. <b>Dirençli şehirler</b> her türlü doğal ya da beşerî afete hazır olan şehirlerdir." },
+          { b: "OECD ve Dirençli Şehirler Raporu", m: "OECD dirençli şehri; gelecekteki afetlerin şokunu en aza indirme, afet sonrası yeniden inşa ve afetlere uyum sağlama kapasitesi olarak tanımlar. Pilot şehirlerden bazıları: <b>Lizbon, Kyoto, Kobe, Antalya, Bursa, Tampere, Oslo</b>. Çalışmalar sonucunda 2016'da <b>Dirençli Şehirler Raporu</b> hazırlanmıştır." },
+          { tip: "tablo", b: "Bir şehri dirençli kılan özellikler", genis: true, bas: ["Özellik", "Anlamı"], sat: [
+            ["Sağlamlık", "Bir yapının şok ve stres karşısında işlevini sürdürme gücü"],
+            ["Uyum sağlama", "Geçmiş alışkanlıkları bırakıp olayın gereklerine göre davranmak; sürekli gelişmeyi öncelemek"],
+            ["Yedeklilik", "Öngörülemeyen afette acil durum kaynağının, yedek kapasitenin devreye alınması"],
+            ["Esneklik", "Kurumların ve toplumun değişime hazırlanma ve hızla yanıt verme kapasitesi"],
+            ["Kapsayıcılık ve entegrasyon", "Toplumun tüm paydaşlarının politikalara aktif katılımı ve uyumu"],
+            ["Kaynaklara sahip olma", "Yerel hizmetleri hızla eski hâline getirme ve temel hizmetleri yeniden işler kılma kabiliyeti"],
+          ] },
+          { b: "Türkiye'de tsunami ve hazırlık", l: [
+            "<b>Bodrum, 21 Temmuz 2017:</b> 6,6 büyüklüğünde deprem; 1 m su baskını ve 1,5 m'ye varan tırmanma; araçlar sürüklendi, tekneler karaya oturdu.",
+            "<b>Sisam–Doğanbey (Seferihisar), 30 Ekim 2020:</b> 6,9 büyüklüğünde deprem; su baskın mesafesi 760 m'ye ulaştı; 1 can kaybı, 17 tekne battı.",
+            "<b>Kandilli Rasathanesi (KRDAE)</b> 2006'da Ulusal Tsunami Uyarı Merkezi olarak tanımlandı.",
+            "Tsunami-baskın haritaları <b>ARAS</b>'a (Afet Risk Azaltma Sistemi) entegre edildi; 2020'de İstanbul'un kıyı ilçeleri için risk analizi ve tahliye haritaları hazırlandı.",
+          ] },
+          { b: "Japonya: 2011'den çıkarılan dersler", l: [
+            "Tsunami, depremden yaklaşık 20 dakika sonra kıyıya ulaştı ve 2.000 km'lik kıyı çizgisini etkiledi.",
+            "Kıyı boyunca kıyı yapıları ve kot yükseltme çalışmaları yapıldı.",
+            "Tsunami erken uyarı sistemi 10 dakikadan kısa sürede uyarı verir hâle getirildi.",
+            "Suyun ulaştığı yükseklikleri gösteren işaretler her yere konuldu.",
+            "Hasarlı binalar yıkılmayıp bırakıldı; sergi ve müzelerle sosyal farkındalık oluşturuldu.",
+          ] },
+          { tip: "harita", b: "Türkiye'den örnekler", harita: "turkiye", etiket: true, noktalar: duz(DIRENC_TR) },
+        ],
+        oyunlar: [
+          { tip: "eslestir", ad: "Dirençliliğin Altı Özelliği", acik: "Özelliği tanımıyla eşleştir.", ciftler: [
+            ["Sağlamlık", "Şok ve stres karşısında işlevini sürdürme gücü"],
+            ["Uyum sağlama", "Eski alışkanlıkları bırakıp olayın gereklerine göre süreci yönetmek"],
+            ["Yedeklilik", "Acil durum kaynağının ve yedek kapasitenin devreye alınması"],
+            ["Esneklik", "Değişime hazırlanma ve değişime hızla yanıt verme kapasitesi"],
+            ["Kapsayıcılık ve entegrasyon", "Tüm paydaşların politikalara aktif katılımı ve uyumu"],
+            ["Kaynaklara sahip olma", "Yerel ve temel hizmetleri hızla yeniden işler kılma kabiliyeti"],
+          ] },
+          { tip: "sinifla", ad: "Türkiye mi, Japonya mı?", acik: "Tsunamiye karşı yapılan çalışmayı ülkesine yerleştir.", kategoriler: ["Türkiye", "Japonya"], ogeler: [
+            { t: "Kandilli Rasathanesi'nin Ulusal Tsunami Uyarı Merkezi olarak tanımlanması", k: 0 }, { t: "Tsunami-baskın haritalarının ARAS'a entegre edilmesi", k: 0 }, { t: "İstanbul'un kıyı ilçeleri için tsunami risk analizi", k: 0 }, { t: "Bodrum'da tsunami farkındalık ve hazırlık pilot çalışması", k: 0 },
+            { t: "2.000 km'lik kıyı boyunca kıyı yapıları ve kot yükseltme", k: 1 }, { t: "Erken uyarının 10 dakikadan kısa sürede verilmesi", k: 1 }, { t: "Hasarlı binaların anı olarak yerinde bırakılması", k: 1 }, { t: "Suyun ulaştığı yükseklikleri gösteren işaretlerin her yere konulması", k: 1 }, { t: "Afet fotoğrafları için sergi ve müzeler", k: 1 },
+          ] },
+          { tip: "harita", harita: "turkiye", ad: "Dirençlilik Haritası", acik: "Sorulan yeri Türkiye haritasında bul.", noktalar: DIRENC_TR },
+          { tip: "quiz", ad: "Dirençli Şehir Soruları", acik: "Kavramlar ve örnekler.", sorular: [
+            { s: "Şehirlerin çevresel risklerle mücadele edebilme kapasitesine ne denir?", d: "Direnç", y: ["Yedeklilik", "Fonksiyon", "Katma değer"] },
+            { s: "Dirençli Şehirler Raporu'nu 2016'da hangi kuruluş hazırlamıştır?", d: "OECD", y: ["UNESCO", "TÜRKSOY", "NASA"] },
+            { s: "Hangisi OECD'nin dirençlilik çalışmasında pilot seçilen şehirlerden biridir?", d: "Tampere (Finlandiya)", y: ["Potenza (İtalya)", "Bem (İran)", "Petropolis (Brezilya)"] },
+            { s: "“Kriz anında yerel hizmetlerin hızla eski hâline getirilmesi kabiliyeti” hangi özelliktir?", d: "Kaynaklara sahip olma", y: ["Yedeklilik", "Sağlamlık", "Esneklik"], a: "Yedeklilik ise acil durum kaynağının ve yedek kapasitenin devreye alınmasıdır." },
+            { s: "“Öngörülemeyen bir afette acil durum kaynağının devreye alınması” hangi özelliktir?", d: "Yedeklilik", y: ["Kaynaklara sahip olma", "Uyum sağlama", "Kapsayıcılık ve entegrasyon"] },
+            { s: "Toplumun tüm paydaşlarının afet politikalarına aktif katılımı hangi özelliktir?", d: "Kapsayıcılık ve entegrasyon", y: ["Sağlamlık", "Yedeklilik", "Esneklik"] },
+            { s: "Hangisi hızlı şehirleşmenin yaşam alanlarında doğurduğu sorunlardan biri değildir?", d: "Doğal bitki örtüsünün genişlemesi", y: ["Plansız şehirleşme", "Artan su ihtiyacı", "Ulaşım yollarının yetersizliği"] },
+            { s: "30 Ekim 2020 depreminin ardından oluşan tsunami Türkiye'de en çok nereyi etkilemiştir?", d: "Seferihisar (İzmir) kıyılarını", y: ["Bodrum kıyılarını", "Antalya kıyılarını", "Rize kıyılarını"] },
+            { s: "Japonya'da 2011'den sonra hasarlı bazı binaların yıkılmamasının amacı nedir?", d: "Afeti unutturmamak ve gelecek nesillere aktarmak", y: ["Yıkım maliyetinden kaçınmak", "Binaları konut olarak kullanmak", "Turistlerden saklamak"] },
+            { s: "Türkiye'de Ulusal Tsunami Uyarı Merkezi olarak tanımlanan kurum hangisidir?", d: "Kandilli Rasathanesi ve Deprem Araştırma Enstitüsü", y: ["TÜİK", "TOKİ", "TİKA"] },
+          ] },
+        ],
+      },
+      {
+        id: "afetlerden-korunma", ad: "Afetlerden Korunma", ikon: "⛑️", sayfa: "s. 185–189",
+        giris: "Riski belirle, erken uyar, yapıyı güçlendir: Korunmanın yolu mekânın özelliklerinden geçer.",
+        bilgi: [
+          { b: "Afet öncesi çalışmalar", m: "Afet yönetiminin en önemli kısmı <b>afet öncesi risk ve zarar azaltma</b> çalışmalarıdır. Başlıcaları: tehlike ve risklerin belirlenmesi, tahmin ve erken uyarı sistemleri, fiziksel ve yapısal zarar azaltma. Korunma uygulamalarında temel belirleyici <b>mekânın özellikleridir</b> (coğrafi özellikler, yerleşmenin mimarisi, binaların yapısı)." },
+          { b: "1. Tehlike ve risklerin belirlenmesi", m: "Afet yönetiminin ilk adımlarındandır. Coğrafi konum, yer şekilleri, jeolojik yapı, iklim, bitki örtüsü, yerleşmenin konumu, imar planı ve binaların yapısı riski belirler. Fay hattına yakın, deniz kıyısında ve dik yamaçlarla çevrili bir yerleşmede deprem; <b>tsunami ve heyelanı</b> da tetikleyebilir." },
+          { tip: "tablo", b: "2. Tahmin ve erken uyarı sistemleri", genis: true, bas: ["Sistem", "Yer", "Ne için?"], sat: [
+            ["J-Alert", "Japonya", "Ulusal erken uyarı"],
+            ["FLEWS", "Hindistan", "Su baskını erken uyarısı"],
+            ["Pasifik Erken Uyarı Sistemi", "Japonya, Çin ve ABD'nin başı çektiği 26 ülke", "Tsunamilerin önceden tespiti"],
+            ["BEUS", "İstanbul (AKOM, 2015)", "Buzlanma; 60 istasyon verisiyle 3 saat önceden uyarı"],
+          ] },
+          { b: "3. Fiziksel ve yapısal zarar azaltma", l: [
+            "<b>Su baskını:</b> Akarsu yatağına bina yapımını önleme, drenaj altyapısı, dere ıslahı.",
+            "<b>Heyelan:</b> Yamaçlara istinat duvarı.",
+            "<b>Deprem:</b> Zemini sağlam alanları imara açma, bina güçlendirme. Türkiye'de en fazla can ve mal kaybına yol açan afet depremdir.",
+            "Riskli yerleşmeleri fay hatlarından uzak, sağlam zeminli alanlara taşımak mümkündür; ancak büyük şehirleri taşıma imkânı yok denecek kadar azdır.",
+          ] },
+          { tip: "tablo", b: "Yapısal ve yapısal olmayan riskler", genis: true, bas: ["Tür", "Ne yapılır?"], sat: [
+            ["Yapısal riskleri azaltma", "Yeni binaları depreme dayanıklı yapmak, dayanıksız binaları tespit edip güçlendirmek, kentsel dönüşüm"],
+            ["Yapısal olmayan riskleri azaltma", "Büyük eşyaları duvara sabitlemek, açık raflarda ağır ve sert cisim bulundurmamak, yatak ve koltukları pencere önüne koymamak"],
+          ] },
+        ],
+        oyunlar: [
+          { tip: "sinifla", ad: "Hangi Çalışma?", acik: "Uygulamayı afet öncesi çalışma türüne yerleştir.", kategoriler: ["Tehlike ve risklerin belirlenmesi", "Tahmin ve erken uyarı", "Fiziksel ve yapısal zarar azaltma"], ogeler: [
+            { t: "Bölgenin jeolojik yapısının ve fay hatlarının incelenmesi", k: 0 }, { t: "Yerleşmenin konumu ve imar planının değerlendirilmesi", k: 0 }, { t: "Binaların yapısal özelliklerinin değerlendirilmesi", k: 0 },
+            { t: "J-Alert", k: 1 }, { t: "FLEWS", k: 1 }, { t: "Pasifik Erken Uyarı Sistemi", k: 1 }, { t: "Buzlanma erken uyarı sistemi (BEUS)", k: 1 },
+            { t: "Dere ıslah çalışması", k: 2 }, { t: "Yamaçlara istinat duvarı yapılması", k: 2 }, { t: "Binaların güçlendirilmesi", k: 2 }, { t: "Kentsel dönüşüm", k: 2 }, { t: "Yerleşmenin sağlam zemine taşınması", k: 2 },
+          ] },
+          { tip: "sinifla", ad: "Yapısal mı, Yapısal Olmayan mı?", acik: "Önlemi doğru risk türüne yerleştir.", kategoriler: ["Yapısal risk", "Yapısal olmayan risk"], ogeler: [
+            { t: "Yeni binaların depreme dayanıklı yapılması", k: 0 }, { t: "Dayanıksız binaların güçlendirilmesi", k: 0 }, { t: "Kentsel dönüşüm", k: 0 },
+            { t: "Dolabın duvara sabitlenmesi", k: 1 }, { t: "Açık raflarda ağır cisim bulundurulmaması", k: 1 }, { t: "Yatağın pencere önüne konulmaması", k: 1 }, { t: "Tekerlekli eşyaların sabitlenmesi", k: 1 },
+          ] },
+          { tip: "eslestir", ad: "Erken Uyarı Sistemleri", acik: "Sistemi özelliğiyle eşleştir.", ciftler: [
+            ["J-Alert", "Japonya'nın ulusal erken uyarı sistemi"],
+            ["FLEWS", "Hindistan'daki su baskını erken uyarı sistemi"],
+            ["Pasifik Erken Uyarı Sistemi", "26 ülkenin tsunamiler için kurduğu ortak sistem"],
+            ["BEUS", "İstanbul'da buzlanmayı 3 saat önceden bildiren sistem"],
+          ] },
+          { tip: "quiz", ad: "Korunma Soruları", acik: "Risk, uyarı ve zarar azaltma.", sorular: [
+            { s: "Afet yönetimi çalışmalarının en önemli kısmı hangisidir?", d: "Afet öncesi risk ve zarar azaltma çalışmaları", y: ["Afet sonrası enkaz kaldırma", "Afet sırasında haber yapma", "Afetten sonra yardım toplama"] },
+            { s: "Türkiye'de en fazla can ve mal kaybına yol açan afet türü hangisidir?", d: "Deprem", y: ["Çığ", "Orman yangını", "Kuraklık"] },
+            { s: "Zemini sağlam alanların imara açılması neden önemlidir?", d: "Deprem dalgalarının etkisi ve binaların yıkılma ihtimali azalır", y: ["Yağış miktarı artar", "Tsunami tamamen önlenir", "Fay hatları ortadan kalkar"] },
+            { s: "Fay hattına yakın, kıyıda ve dik yamaçlarla çevrili bir yerleşmede deprem hangi olayları tetikleyebilir?", d: "Tsunami ve heyelan", y: ["Kuraklık ve salgın", "Kasırga ve dolu", "Buzlanma ve sis"] },
+            { s: "Pasifik Erken Uyarı Sistemi'ni kaç ülke birlikte kurmuştur?", d: "26", y: ["6", "12", "60"] },
+            { s: "Deprem anında devrilen dolap ve raflardan kaynaklanan tehlikelere ne ad verilir?", d: "Yapısal olmayan riskler", y: ["Yapısal riskler", "Jeolojik riskler", "İklimsel riskler"] },
+            { s: "Afetlerden korunma uygulamalarında temel belirleyici etken nedir?", d: "Mekânın özellikleri", y: ["Yerleşmenin adı", "Nüfusun yaş ortalaması", "Mevsim"] },
+            { s: "Riskli büyük şehirleri başka bir bölgeye taşımak için hangisi söylenir?", d: "İmkânı yok denecek kadar azdır", y: ["En kolay ve ucuz çözümdür", "Türkiye'de her yıl uygulanır", "Yalnızca kıyı şehirlerinde zorunludur"] },
+            { s: "Heyelan riski olan bölgelerde yapılan başlıca fiziksel zarar azaltma çalışması hangisidir?", d: "Yamaçlara istinat duvarı yapılması", y: ["Dere yatağına bina yapılması", "Ormanların kesilmesi", "Eşyaların duvara sabitlenmesi"] },
+            { s: "İstanbul'daki BEUS hangi riske karşı geliştirilmiştir?", d: "Buzlanma", y: ["Tsunami", "Orman yangını", "Volkanik püskürme"] },
+          ] },
+        ],
+      },
+      {
+        id: "afet-bilinci", ad: "Afet Bilinci", ikon: "🎒", sayfa: "s. 190–195",
+        giris: "Afete dirençli toplumun ön koşulu: riskini bilen, hazırlığını yapan bireyler.",
+        bilgi: [
+          { b: "Afet bilinci nedir?", m: "Bireylerin ve toplumun afet risklerini en aza indirmeye yönelik bilgi ve becerilere ilişkin <b>farkındalık düzeyidir</b>. Yalnızca afet öncesini değil; afet esnasında ve sonrasında sağlıklı karar verebilmeyi ve iyileştirme çalışmalarında etkin yer almayı da kapsar. <b>Güvenli yaşam kültürünün</b> bir parçasıdır." },
+          { b: "Afetlere hazırlık", m: "UNISDR'ye (Birleşmiş Milletler Afetlerin Azaltılması Uluslararası Stratejisi) göre hazırlık; tehlikeli olayların sonuçlarını tahmin etmek, bunlara müdahale etmek ve bunlardan kurtulmak için geliştirilen <b>bilgi ve kapasitedir</b>.", l: [
+            "Afet risklerinin analizi", "Erken uyarı sistemlerinin geliştirilmesi", "Acil durum planlaması", "Ekipman ve malzemelerin stoklanması", "Koordinasyon, tahliye ve halkı bilgilendirme", "Eğitim ve saha tatbikatları",
+          ] },
+          { b: "Bilinç nasıl oluşur?", l: ["Afet eğitimi", "Afete karşı farkındalık kazandırma", "Acil durum planları", "İletişim stratejileri", "Afet çantası hazırlama", "Toplumsal katılım"], m: "Afet bilinci kazanmış toplum; hayat kurtarma, dayanışma, maddi kayıpları azaltma ve iletişim ağını güçlendirmede daha koordineli hareket eder." },
+          { b: "Okulda afete hazır mıyız?", l: [
+            "Afet eylem planı hazır mı?", "Plandaki görev dağılımı ilgili kişilerce biliniyor mu?", "Belirli aralıklarla tatbikat yapılıyor mu?", "Gerekli araç gereç hazır ve ulaşılabilir yerde mi?", "Herkes sorumluluğunun farkında mı?",
+          ], m: "Afet ve acil durum çantası <b>6 ayda bir</b> güncellenmelidir." },
+        ],
+        oyunlar: [
+          { tip: "sirala", ad: "Afet Bilinci Topluluğu", acik: "Okulda sosyal farkındalık çalışmasının adımlarını sırala.", sira: [
+            "Öğrenci topluluğu oluştur",
+            "Topluluğun çalışma alanını belirle",
+            "Kuruluş amaçlarını oluştur",
+            "Topluluğa bir isim bul",
+            "Görev dağılımı yap",
+            "Bilinçlendirme semineri planla",
+            "Seminer sunusunu hazırla",
+            "Katılımcılarla afet ve acil durum eylem planı hazırla",
+          ] },
+          { tip: "sinifla", ad: "Hazırlık mı, Müdahale mi?", acik: "Çalışmayı afet yönetimi aşamasına yerleştir.", kategoriler: ["Afet öncesi", "Afet esnası ve sonrası"], ogeler: [
+            { t: "Risk ve zarar azaltma", k: 0 }, { t: "Saha tatbikatları", k: 0 }, { t: "Afet çantası hazırlama", k: 0 }, { t: "Erken uyarı sistemi geliştirme", k: 0 }, { t: "Ekipman ve malzeme stoklama", k: 0 }, { t: "Acil durum planlaması", k: 0 },
+            { t: "Müdahale", k: 1 }, { t: "İyileştirme", k: 1 }, { t: "Hasar tespiti", k: 1 }, { t: "Arama-kurtarma", k: 1 },
+          ] },
+          { tip: "quiz", ad: "Afet Bilinci Soruları", acik: "Kavramlar ve hazırlık.", sorular: [
+            { s: "Afet bilinci en doğru biçimde nasıl tanımlanır?", d: "Afet risklerini en aza indirmeye yönelik bilgi ve becerilere ilişkin farkındalık düzeyi", y: ["Afet sonrası yapılan yardım kampanyası", "Yalnızca depremin büyüklüğünü ölçme işi", "Afetin gerçekleşeceği günü bilme yeteneği"] },
+            { s: "Afet bilinci hangi kültürün bir parçasıdır?", d: "Güvenli yaşam kültürü", y: ["Konargöçer kültür", "Tüketim kültürü", "Rekabet kültürü"] },
+            { s: "Afetlere dirençli yaşam alanlarının oluşturulmasında ön koşul nedir?", d: "Topluma afet bilinci farkındalığının kazandırılmış olması", y: ["Nüfusun azaltılması", "Tüm şehirlerin taşınması", "Kıyıların tümüyle boşaltılması"] },
+            { s: "Afet ve acil durum çantası ne sıklıkla güncellenmelidir?", d: "6 ayda bir", y: ["10 yılda bir", "Yalnızca afetten sonra", "Hiç güncellenmez"] },
+            { s: "Hangisi afet hazırlığının özelliklerinden biri değildir?", d: "Riskli alanların imara açılması", y: ["Erken uyarı sistemlerinin geliştirilmesi", "Eğitim ve saha tatbikatları", "Ekipman ve malzemelerin stoklanması"] },
+            { s: "UNISDR'ye göre afetlere hazırlık nedir?", d: "Tehlikeli olayların sonuçlarını tahmin etmek, müdahale etmek ve kurtulmak için geliştirilen bilgi ve kapasite", y: ["Afet sonrası yeniden inşa edilen binalar", "Yalnızca devletin yaptığı yardımlar", "Afet haberlerini izleme alışkanlığı"] },
+            { s: "Afet bilinci afetin hangi aşamalarını kapsar?", d: "Afet öncesi, esnası ve sonrasını", y: ["Yalnızca afet öncesini", "Yalnızca afet anını", "Yalnızca afet sonrasını"] },
+            { s: "Hangisi afet bilincinin oluşum sürecindeki adımlardan biridir?", d: "Afet çantası hazırlama", y: ["Dere yatağına ev yapma", "Tatbikatları iptal etme", "Uyarıları dikkate almama"] },
+            { s: "Okulun afete hazır olduğunu gösteren durum hangisidir?", d: "Belirli aralıklarla tatbikat yapılması", y: ["Eylem planının hiç hazırlanmaması", "Araç gerecin kilitli ve ulaşılmaz olması", "Görev dağılımının bilinmemesi"] },
+          ] },
+        ],
+      },
+    ],
+  };
+
+  /* ============================================================ 7 */
+  U[6] = {
+    ad: "Bölgeler, Ülkeler ve Küresel Bağlantılar",
+    konular: [
+      {
+        id: "turk-kultur-ocagi", ad: "Türk Kültürünün Ocağı ve Yayılışı", ikon: "🧭", sayfa: "s. 203–206",
+        giris: "Altayların çevresinden Avrupa içlerine: Türk kültürü nerede doğdu, nerelere yayıldı?",
+        bilgi: [
+          { b: "Kültür ocağı: Türkistan", m: "Bir kültürün doğduğu, ortaya çıktığı ve dünyaya yayıldığı yere <b>kültür ocağı</b> denir. Türk kültür ocağı <b>Orta Asya</b>'dır. Türk halklarının yoğun yaşadığı bu geniş bölge <b>Türkistan</b> ya da <b>Türkeli</b> olarak da adlandırılır. Hakkında daha çok bilgi bulunan ilk Türk devletleri: Saka (İskit), Hun, Göktürk ve Uygur Kağanlığı." },
+          { b: "İlk ana yurdun sınırları", l: ["<b>Merkez:</b> Altay Dağları", "<b>Doğu:</b> Kingan Dağları", "<b>Kuzey:</b> Sibirya Ormanları", "<b>Güney:</b> Amu Derya Irmağı (Ceyhun), Hindikuş ve Altın dağları", "<b>Batı:</b> Ural Dağları ve Hazar Denizi"] },
+          { tip: "harita", b: "Ana yurdun sınırları ve göç edilen bazı bölgeler", harita: "dunya", etiket: true, noktalar: duz(ANAYURT) },
+          { tip: "tablo", b: "Orta Asya'daki eski kültürler", bas: ["Kültür", "Yer", "Tarih"], sat: [
+            ["Anav", "Aşkabat yakınları", "MÖ 4000–1000"],
+            ["Kelteminar", "Aral Gölü çevresi", "MÖ 3000"],
+            ["Afenosyeva", "Altay ve Sayan dağları arası", "MÖ 3000–1700"],
+            ["Andranova", "Tanrı Dağları ile Yayık Nehri arasındaki bozkırlar", "MÖ 1700–1200"],
+            ["Karasuk", "Karasuk Irmağı çevresi", "MÖ 1200–700"],
+            ["Tagar ve Taştık", "Abakan bozkırları", "MÖ 700–100"],
+          ] },
+          { b: "Göçler", m: "<b>Nedenler:</b> Türkistan'ın giderek kuraklaşması, doğal kaynakların yetersizliği, artan nüfus, boylar arası çatışmalar, Çin ve Moğollarla yaşanan çatışmalar. İlk dönemlerde Orta Asya bozkırlarına benzeyen, geniş otlaklı yerler (Karadeniz'in kuzeyi, Macaristan ovaları) tercih edilmiştir.", l: [
+            "<b>MÖ 8. yüzyıl:</b> Sakalar Karadeniz'in kuzeyine, oradan Kafkasya ve Anadolu'ya.",
+            "<b>MS 4. yüzyıl:</b> Hunlar Hazar'ın kuzeyinden Karadeniz'in kuzeyine ve Doğu Avrupa'ya (Kavimler Göçü).",
+            "<b>MS 10–13. yüzyıllar:</b> Oğuzlar Hazar'ın güneyinden İran, Kafkasya, Mezopotamya ve Anadolu'ya.",
+          ] },
+          { b: "Türk dünyası", m: "Avrasya'da Türklerin yaşadığı, devletler kurup hâkim olduğu, Türk kültür ve medeniyetinin yayıldığı ve yaşamaya devam ettiği bölgelerdir. Yalnızca siyasi sınırları değil; <b>etnik, tarihî ve kültürel bağları</b> da kapsar." },
+        ],
+        oyunlar: [
+          { tip: "harita", harita: "dunya", ad: "Ana Yurt Haritası", acik: "Ana yurdun sınırlarını ve göç edilen bölgeleri bul.", noktalar: ANAYURT },
+          { tip: "eslestir", ad: "Kültür Nerede Bulundu?", acik: "Arkeolojik kültürü bulunduğu yerle eşleştir.", ciftler: [
+            ["Anav kültürü", "Aşkabat yakınları"], ["Kelteminar kültürü", "Aral Gölü çevresi"], ["Afenosyeva kültürü", "Altay ve Sayan dağları arası"],
+            ["Andranova kültürü", "Tanrı Dağları ile Yayık Nehri arası"], ["Karasuk kültürü", "Karasuk Irmağı çevresi"], ["Tagar ve Taştık kültürü", "Abakan bozkırları"],
+          ] },
+          { tip: "sirala", ad: "Kültürler Zaman Çizelgesi", acik: "Kültürleri başlangıç tarihine göre eskiden yeniye sırala.", sira: ["Anav (MÖ 4000'den itibaren)", "Afenosyeva (MÖ 3000'den itibaren)", "Andranova (MÖ 1700'den itibaren)", "Karasuk (MÖ 1200'den itibaren)", "Tagar ve Taştık (MÖ 700'den itibaren)"] },
+          { tip: "quiz", ad: "Ocak ve Göç Soruları", acik: "Ana yurt, göçler ve Türk dünyası.", sorular: [
+            { s: "Bir kültürün doğduğu ve dünyaya yayıldığı yere ne ad verilir?", d: "Kültür ocağı", y: ["Kültürel miras", "Kurgan", "Yaylak"] },
+            { s: "Türk kültür ocağı neresidir?", d: "Orta Asya", y: ["Balkan Yarımadası", "Mezopotamya", "Kuzey Afrika"] },
+            { s: "Türklerin ilk ana yurdunun merkezi sayılan dağlar hangisidir?", d: "Altay Dağları", y: ["Ural Dağları", "Kingan Dağları", "Hindikuş Dağları"] },
+            { s: "Ana yurdun doğu sınırını hangisi oluşturur?", d: "Kingan Dağları", y: ["Hazar Denizi", "Ural Dağları", "Amu Derya"] },
+            { s: "Hangisi Türkistan'dan yapılan göçlerin nedenlerinden biri değildir?", d: "Bölgede yağışların artıp ormanların genişlemesi", y: ["Bölgenin giderek kuraklaşması", "Doğal kaynakların artan nüfusa yetmemesi", "Çin ve Moğollarla yaşanan çatışmalar"] },
+            { s: "Kavimler Göçü hangi Türk topluluğunun göçüyle ilişkilidir?", d: "Hunlar", y: ["Sakalar", "Oğuzlar", "Uygurlar"] },
+            { s: "Oğuzlar 10–13. yüzyıllarda Anadolu'ya hangi yoldan ulaşmıştır?", d: "Hazar Denizi'nin güneyinden", y: ["Hazar Denizi'nin kuzeyinden", "Sibirya üzerinden", "Hindistan üzerinden"] },
+            { s: "MÖ 8. yüzyılda Karadeniz'in kuzeyine göç eden topluluk hangisidir?", d: "Sakalar (İskitler)", y: ["Hunlar", "Oğuzlar", "Karluklar"] },
+            { s: "Türkler ilk dönem göçlerinde neden Karadeniz'in kuzeyi ve Macaristan ovalarını tercih etmiştir?", d: "Orta Asya bozkırlarına benzeyen geniş otlaklar bulunduğu için", y: ["Deniz ticareti yapmak için", "Sık ormanlarla kaplı olduğu için", "Maden yatakları zengin olduğu için"] },
+            { s: "“Türk dünyası” ifadesi için hangisi doğrudur?", d: "Siyasi sınırların yanında etnik, tarihî ve kültürel bağları da kapsar", y: ["Yalnızca Türkiye'nin sınırlarını ifade eder", "Yalnızca Orta Asya'yı ifade eder", "Yalnızca bağımsız devletleri kapsar"] },
+            { s: "Türk halklarının yoğun yaşadığı Orta Asya için kullanılan diğer adlar hangileridir?", d: "Türkistan ve Türkeli", y: ["Maveraünnehir ve Horasan", "Rumeli ve Anadolu", "Kıpçak ve Karluk"] },
+          ] },
+        ],
+      },
+      {
+        id: "konargocer-turk-kulturu", ad: "Konargöçer Türk Kültürü", ikon: "🐎", sayfa: "s. 206–209",
+        giris: "Bozkırın sert koşulları; yaylak-kışlak düzenini, keçe çadırı ve Gök Tanrı inancını doğurdu.",
+        bilgi: [
+          { b: "Coğrafya ve kültür", m: "Türk kültürü iki döneme ayrılır: İslamiyet'ten önceki <b>konargöçer Türk kültürü</b> ve İslamiyet'in kabulüyle gelişen <b>Türk-İslam kültürü</b>. Konargöçer kültür, geniş otlakların bulunduğu Orta Asya bozkırlarında doğdu: Sıcaklık farkları çok yüksek, kışlar çok serttir; ilkbahar yağışlarıyla yeşeren kısa otlar yaz başında sararır. İç bölgelerde yaşandığı için kültürde <b>karasal özellikler</b> baskındır." },
+          { b: "Yaşam ve ekonomi", l: [
+            "<b>Yaylak–kışlak:</b> Kışın ılık geçen kışlaklara, yazın serin ve taze otlu yüksek yaylaklara göç edilir.",
+            "En çok <b>at ve koyun</b> beslenir. Eyer ve üzengi icat edilmiştir.",
+            "Demir, bakır, gümüş ve altın işlemeciliği ileridir (Esik Kurganı'ndaki altın zırh).",
+            "Barınak: keçeden yapılan, kolay taşınıp kurulan çadırlar; bazı yerlerde araba üzerindeki göçer evler.",
+            "Deri, yün, halı, kilim, et ve peynir; yerleşik toplulukların tarım ürünleri ve kumaşlarıyla <b>takas</b> edilir.",
+          ] },
+          { tip: "tablo", b: "İnanç sözlüğü", bas: ["Terim", "Anlamı"], sat: [
+            ["Gök Tanrı (Kök Tengri)", "İnanç sisteminin merkezi"], ["Yuğ", "Ölenler için yapılan yas töreni"], ["Uçmağ", "Cennet"], ["Tamu", "Cehennem"],
+            ["Kurgan", "Ölülerin atları ve eşyalarıyla gömüldüğü büyük mezar"], ["Balbal", "Kurgana, mağlup edilen düşman sayısınca dikilen taş"], ["Obo (ovo)", "Yol kenarlarında, taş yığınından yapay tepecik; ayin ve dilek yeri"],
+          ] },
+          { b: "Toplum ve devlet", l: [
+            "<b>Oguş</b> (aile) → <b>urug</b> → <b>boy</b> (kabile) → <b>budun</b> (millet).",
+            "En büyük boy birlikleri: Oğuzlar, Kıpçaklar, Karluklar, Kırgızlar, Uygurlar. Her boyun <b>tamga</b> (damga) adlı işareti vardır.",
+            "Ülkeye ve devlete <b>il</b> denir. Hükümdar kağan, han, hakan, yabgu gibi unvanlar alır; Gök Tanrı'dan <b>kut</b> aldığına inanılır.",
+            "<b>Evlenme:</b> Akraba evliliği yoktur. Aracıya arkuçı veya savcı, oğlan tarafının hediyesine <b>kalıng</b>, güveye <b>küdegü</b> denir.",
+          ] },
+          { b: "Takvim ve renkler", m: "Her yılın bir hayvan adıyla anıldığı <b>12 yıllık</b> döngülü takvim kullanılır. İlkbaharın başladığı <b>21 Mart</b> yılbaşıdır: <b>Nevruz</b> (Yeni Gün). Renkler yön bildirir: <b>kara</b> kuzey, <b>ak</b> batı, <b>kızıl</b> güney, <b>gök</b> doğu. Bu yüzden Akdeniz “batıdaki deniz” anlamındadır." },
+          { b: "Komşular", m: "Güneyde yerleşik ve tüccar <b>Soğudlar</b>, doğuda konargöçer <b>Moğollar</b> ile yakın etkileşim; <b>Çin, İran ve Bizans</b> ile ticari, siyasi ve kültürel ilişkiler." },
+        ],
+        oyunlar: [
+          { tip: "eslestir", ad: "Bozkır Sözlüğü", acik: "Terimi anlamıyla eşleştir.", adet: 7, ciftler: [
+            ["Yuğ", "Ölenler için yapılan yas töreni"], ["Uçmağ", "Cennet"], ["Tamu", "Cehennem"], ["Kurgan", "Büyük mezar"],
+            ["Balbal", "Kurganlara dikilen taş"], ["Obo", "Taş yığınından yapay tepecik"], ["Tamga", "Boyun işareti (damga)"], ["Kut", "Kağanın Gök Tanrı'dan aldığına inanılan yetki"],
+            ["Yaylak", "Yazın çıkılan serin ve taze otlu yüksek alan"], ["Kışlak", "Kışın gidilen daha ılık alan"], ["Kalıng", "Oğlan tarafının kız tarafına verdiği hediyeler"], ["Küdegü", "Güvey"],
+          ] },
+          { tip: "sirala", ad: "Aileden Millete", acik: "Toplum yapısını küçükten büyüğe sırala.", sira: ["Oguş (aile)", "Urug", "Boy (kabile)", "Budun (millet)"] },
+          { tip: "eslestir", ad: "Renkler ve Yönler", acik: "Rengi temsil ettiği yönle eşleştir.", ciftler: [["Kara", "Kuzey"], ["Ak", "Batı"], ["Kızıl", "Güney"], ["Gök", "Doğu"]] },
+          { tip: "quiz", ad: "Konargöçer Kültür Soruları", acik: "Yaşam, inanç ve toplum.", sorular: [
+            { s: "Konargöçer Türk kültürü nerede ortaya çıkmıştır?", d: "Orta Asya'nın geniş otlaklı bozkırlarında", y: ["Akdeniz kıyılarında", "Tropikal ormanlarda", "Nil Vadisi'nde"] },
+            { s: "Konargöçer Türklerin en fazla beslediği hayvanlar hangileridir?", d: "At ve koyun", y: ["Deve ve fil", "Domuz ve tavuk", "Manda ve keçi"] },
+            { s: "Çadırlar genellikle hangi malzemeden yapılırdı?", d: "Keçe", y: ["Kerpiç", "Mermer", "Tuğla"] },
+            { s: "Türklerin hızlı hareket etmesini sağlayan icatlar hangileridir?", d: "Eyer ve üzengi", y: ["Pusula ve dürbün", "Yelken ve kürek", "Saban ve orak"] },
+            { s: "Akdeniz adındaki “ak” neyi ifade eder?", d: "Batı yönünü", y: ["Suyun rengini", "Kuzey yönünü", "Denizin sığlığını"] },
+            { s: "Türk takviminde yılbaşı kabul edilen gün hangisidir?", d: "21 Mart (Nevruz)", y: ["1 Ocak", "23 Eylül", "21 Haziran"] },
+            { s: "On İki Hayvanlı Takvim'in özelliği nedir?", d: "Her yıl bir hayvan adıyla anılır ve 12 yıllık döngülerden oluşur", y: ["Her ay bir hayvan adıyla anılır", "12 günlük haftalardan oluşur", "Yalnızca kış aylarını kapsar"] },
+            { s: "Eski Türklerde evlilik için hangisi doğrudur?", d: "Akraba evliliği yoktu; diğer boylardan kişilerle evlenilirdi", y: ["Yalnızca akrabalar evlenirdi", "Evlilikte ailelerin onayı aranmazdı", "Düğün yapılmazdı"] },
+            { s: "Türklerin güney bölgelerinde etkileşimde olduğu yerleşik ve tüccar kavim hangisidir?", d: "Soğudlar", y: ["Moğollar", "Vikingler", "Hititler"] },
+            { s: "Türk kültüründe karasal özelliklerin baskın olmasının nedeni nedir?", d: "Genellikle iç bölgelerde yaşanmış olması", y: ["Hiç denize ulaşılmamış olması", "Tarımın yasaklanması", "Ormanların çok geniş olması"] },
+            { s: "Balbal nedir?", d: "Kurganlara, mağlup edilen düşman sayısınca dikilen taş", y: ["Keçeden yapılmış çadır", "Boyların ortak takvimi", "Kağanın unvanı"] },
+          ] },
+        ],
+      },
+      {
+        id: "turk-islam-kulturu", ad: "Türk-İslam Kültürü", ikon: "🕌", sayfa: "s. 210–211",
+        giris: "Yerleşik hayat ve İslamiyet: külliyeler, ahilik ve denizcilikle gelişen bir medeniyet.",
+        bilgi: [
+          { b: "Geçiş süreci", l: [
+            "<b>9. yüzyıldan itibaren:</b> Türkler İslamiyet'i kabul etmeye ve iklimi daha ılıman, tarıma uygun <b>Turfan Havzası, Maveraünnehir, Afganistan ve Horasan</b>'a göç edip yerleşik hayata geçmeye başladı.",
+            "<b>12. yüzyıl:</b> Türkistan ve Ortadoğu'daki Türklerin büyük kısmı Müslüman olmuştu.",
+            "<b>14. yüzyıldan itibaren:</b> Türk-İslam kültürü Anadolu ve Balkanlarda hâkim kültür oldu; Osmanlı döneminde bu bölgeler kültürün merkezi hâline geldi.",
+          ] },
+          { b: "Hoca Ahmet Yesevi", m: "<b>Pîr-i Türkistan</b> olarak bilinir. Türkistan'da İslamiyet'in yayılmasında Horasan erenleriyle birlikte büyük rol oynamıştır. Öğrencileri Anadolu'ya kadar gelerek Türk-İslam kültürünün gelişmesine katkı sağlamıştır." },
+          { b: "Bilim ve mimari", l: [
+            "10–12. yüzyıllarda <b>Karahanlılar ve Selçukluların</b> hâkim olduğu İslam dünyası bilim ve sanatın merkezi oldu: İbni Sina, Biruni, Farabi, Ömer Hayyam, Cezeri.",
+            "Yerleşilen yerlere önce <b>cami</b>, gelenlere yardım için <b>tekke</b> yapıldı.",
+            "<b>Külliye:</b> Camiyle birlikte eğitim birimleri ve yoksullara yardım edilen <b>imaretleri</b> de içeren çok amaçlı yapı.",
+            "Kapalı çarşılar, kervansaraylar, hanlar, hamamlar, köprüler ve vakıflarla kendine has bir mimari doğdu.",
+          ] },
+          { b: "Denizcilik ve el sanatları", l: [
+            "Türklerin <b>11. yüzyıldan itibaren</b> Karadeniz, Akdeniz ve Ege kıyılarına yerleşmesiyle denizcilik gelişti; Osmanlı döneminde kurumsallaştı.",
+            "Halı, kilim ve kumaş dokumacılığı, bakır işlemeciliği, demircilik, deri işlemeciliği, saraçlık gibi el sanatları gelişti.",
+            "<b>Ahilik:</b> Türkiye Selçukluları döneminde <b>Ahi Evran</b> tarafından kuruldu. Osmanlı'daki lonca teşkilatları ve günümüzdeki meslek odaları bu geleneğin devamıdır.",
+          ] },
+          { b: "Süren konargöçer izler", m: "Kırsalda konargöçer kültür 16. yüzyılın ortalarına kadar yoğun biçimde sürdü. Anadolu'da konargöçer yaşayıp hayvancılık yapan Türklere <b>yörük</b> denir. Köylülerin bir kısmı yazın yaylaya çıkarak <b>yaylak–kışlak</b> geleneğini sürdürmektedir." },
+        ],
+        oyunlar: [
+          { tip: "sinifla", ad: "Hangi Dönem?", acik: "Özelliği Türk kültürünün dönemine yerleştir.", kategoriler: ["Konargöçer Türk kültürü", "Türk-İslam kültürü"], ogeler: [
+            { t: "Gök Tanrı inancı", k: 0 }, { t: "Kurgan ve balbal", k: 0 }, { t: "Keçe çadırlar", k: 0 }, { t: "Yuğ törenleri", k: 0 }, { t: "Runik Türk alfabesi", k: 0 }, { t: "Orhun Yazıtları", k: 0 },
+            { t: "Külliyeler", k: 1 }, { t: "Ahilik teşkilatı", k: 1 }, { t: "Kervansaraylar ve kapalı çarşılar", k: 1 }, { t: "Tekkeler ve imaretler", k: 1 }, { t: "Arap alfabesinin kullanılması", k: 1 }, { t: "Denizciliğin kurumsallaşması", k: 1 }, { t: "Türbeler", k: 1 },
+          ] },
+          { tip: "eslestir", ad: "Kavram Eşleştirme", acik: "Kavramı açıklamasıyla eşleştir.", adet: 7, ciftler: [
+            ["Külliye", "Cami çevresinde eğitim ve yardım birimlerini toplayan çok amaçlı yapı"],
+            ["İmaret", "Yoksullara yardım yapılan birim"],
+            ["Tekke", "Yeni gelen yerleşimcilere yardım için kurulan yapı"],
+            ["Ahilik", "Ahi Evran'ın kurduğu esnaf ve zanaatkâr teşkilatı"],
+            ["Yörük", "Anadolu'da konargöçer yaşayan, hayvancılıkla uğraşan Türkler"],
+            ["Pîr-i Türkistan", "Hoca Ahmet Yesevi"],
+            ["Lonca", "Ahiliğin Osmanlı dönemindeki devamı"],
+          ] },
+          { tip: "sirala", ad: "Yüzyıl Yüzyıl", acik: "Gelişmeleri eskiden yeniye sırala.", sira: [
+            "Türkler İslamiyet'i kabul etmeye başlar (9. yüzyıl)",
+            "Türkler Karadeniz, Akdeniz ve Ege kıyılarına yerleşmeye başlar (11. yüzyıl)",
+            "Türkistan ve Ortadoğu'daki Türklerin büyük kısmı Müslüman olmuştur (12. yüzyıl)",
+            "Türk-İslam kültürü Anadolu ve Balkanlarda hâkim kültür olur (14. yüzyıl)",
+          ] },
+          { tip: "quiz", ad: "Türk-İslam Kültürü Soruları", acik: "Kişiler, yapılar ve kurumlar.", sorular: [
+            { s: "Türkler hangi yüzyıldan itibaren İslamiyet'i kabul etmeye başlamıştır?", d: "9. yüzyıl", y: ["5. yüzyıl", "14. yüzyıl", "16. yüzyıl"] },
+            { s: "Hangisi Türklerin yerleşik hayata geçerken göç ettiği, tarıma uygun bölgelerden biri değildir?", d: "Sibirya", y: ["Maveraünnehir", "Horasan", "Turfan Havzası"] },
+            { s: "Pîr-i Türkistan olarak bilinen kişi kimdir?", d: "Hoca Ahmet Yesevi", y: ["Ahi Evran", "Kaşgarlı Mahmut", "İbni Sina"] },
+            { s: "10–12. yüzyıllarda İslam dünyasına hâkim olan Türk devletleri hangileridir?", d: "Karahanlılar ve Selçuklular", y: ["Hunlar ve Göktürkler", "Sakalar ve Uygurlar", "Babürler ve Osmanlılar"] },
+            { s: "Hangisi bu dönemde yetişen büyük bilim insanlarından biri değildir?", d: "Ahi Evran", y: ["Biruni", "Farabi", "Cezeri"], a: "Ahi Evran, ahilik teşkilatının kurucusudur." },
+            { s: "Ahilik hangi dönemde kurulmuştur?", d: "Türkiye Selçukluları döneminde", y: ["Göktürkler döneminde", "Cumhuriyet döneminde", "Hunlar döneminde"] },
+            { s: "Günümüzde ahilik kültürünün devamı sayılan kuruluşlar hangileridir?", d: "Meslek odaları", y: ["Müzeler", "Üniversiteler", "Hastaneler"] },
+            { s: "Türklerde denizciliğin gelişmesini sağlayan gelişme nedir?", d: "11. yüzyıldan itibaren Karadeniz, Akdeniz ve Ege kıyılarına yerleşilmesi", y: ["Orta Asya bozkırlarına dönülmesi", "Sibirya'ya göç edilmesi", "Tarımın bırakılması"] },
+            { s: "Türk-İslam kültürü hangi yüzyıldan itibaren Anadolu ve Balkanlarda hâkim kültür olmuştur?", d: "14. yüzyıl", y: ["9. yüzyıl", "7. yüzyıl", "20. yüzyıl"] },
+            { s: "Köylülerin yaz aylarında yaylaya çıkması hangi geleneğin devamıdır?", d: "Yaylak–kışlak geleneği", y: ["Ant içme geleneği", "Yuğ töreni", "Lonca geleneği"] },
+          ] },
+        ],
+      },
+      {
+        id: "turk-dunyasi-dil-gelenek", ad: "Türk Dünyasında Dil, Gelenek ve Görenekler", ikon: "🗣️", sayfa: "s. 211–213",
+        giris: "Balkanlardan Moğolistan'a ortak bir dil, ortak bayramlar, ortak oyunlar.",
+        bilgi: [
+          { b: "Ortak değerlerin kaynağı", m: "Türk kültürünün ortak değerleri, <b>konargöçer Türk kültürü</b> ile <b>İslam kültürünün</b> değerlerinin yoğrulmasıyla oluşmuştur. Türk kültürü Arap, Fars ve Batılı kültürlerle etkileşmiş; hoşgörüye dayalı anlayış farklı toplumların yüzyıllarca barış içinde yaşamasını sağlamıştır." },
+          { b: "Dil", m: "Türk dünyasının <b>en önemli ortak kültürel özelliği Türk dilidir</b>. Balkan Yarımadası'ndan Moğolistan'a uzanan alanda 300 milyona yakın insan Türkçe konuşur. Konargöçer dönemde <b>sözlü edebiyat</b> (destan, hikâye, masal, mani, atasözü) gelişmiştir. İlk yazılı metinler 7. ve 8. yüzyıla ait yazıtlardır; en önemlisi 8. yüzyıl Göktürk dönemine ait <b>Orhun Yazıtları</b>'dır." },
+          { tip: "tablo", b: "Alfabeler", genis: true, bas: ["Alfabe", "Kullanım"], sat: [
+            ["Türk (runik) alfabesi", "Konargöçer dönemde Türklerin genelde kullandığı alfabe"],
+            ["Uygur alfabesi", "Uygurların Soğud alfabesinden dönüştürdüğü alfabe"],
+            ["Arap alfabesi", "İslam'ın etkisiyle 20. yüzyıla kadar büyük oranda kullanıldı"],
+            ["Kiril alfabesi", "Azerbaycan, Kazakistan, Kırgızistan, Türkmenistan ve Özbekistan'da Sovyetler Birliği döneminde ve bağımsızlığın ilk yıllarında"],
+            ["Latin alfabesi", "Türkiye'de 1928'den sonra; KKTC'de"],
+            ["Ortak Türk alfabesi", "2024'te Türk Devletleri Teşkilatı bünyesinde, Latin temelli olarak kabul edildi"],
+          ] },
+          { tip: "tablo", b: "İlk İslami dönem eserleri", bas: ["Eser", "Yazar"], sat: [
+            ["Divanu Lügati't-Türk", "Kaşgarlı Mahmut"], ["Kutadgu Bilig", "Yusuf Has Hacip"], ["Atabetü'l Hakayık", "Yüknekli Edip Ahmet"], ["Dede Korkut Hikâyeleri", "—"],
+          ] },
+          { b: "Ortak gelenek ve görenekler", l: [
+            "<b>Doğum:</b> Bebeğin tuzlanması, kırklanması, doğum hediyesi.",
+            "<b>Evlenme:</b> Kız isteme, söz kesme, kına gecesi, düğün.",
+            "<b>Cenaze:</b> Büyük kurganların yerini <b>türbeler</b> almış; mezara taş dikme ve atalara saygı sürmüştür.",
+            "<b>Bayramlar:</b> Nevruz; Anadolu ve Balkanlarda Hıdırellez; Ramazan ve Kurban bayramları.",
+            "<b>Ant içme:</b> Güvenin yeminle sağlanması; ant içenler birbirine <b>kan kardeşi</b> der.",
+            "<b>Spor ve eğlence:</b> Avlanmak, at yarışı, okçuluk, cirit, güreş; halay, zeybek, horon.",
+          ] },
+        ],
+        oyunlar: [
+          { tip: "eslestir", ad: "Eser ve Yazar", acik: "Kişiyi veya dönemi eserle eşleştir.", ciftler: [
+            ["Kaşgarlı Mahmut", "Divanu Lügati't-Türk"], ["Yusuf Has Hacip", "Kutadgu Bilig"], ["Yüknekli Edip Ahmet", "Atabetü'l Hakayık"],
+            ["Göktürk dönemi (8. yüzyıl)", "Orhun Yazıtları"], ["Uygurlar", "Soğud alfabesinden dönüştürülen alfabe"],
+          ] },
+          { tip: "sirala", ad: "Yazının Yolculuğu", acik: "Gelişmeleri eskiden yeniye sırala.", sira: [
+            "Orhun Yazıtları'nın dikilmesi (8. yüzyıl)",
+            "İslamiyet'in etkisiyle Arap alfabesinin kullanılması",
+            "Türkiye'nin Latin alfabesine geçmesi (1928)",
+            "KKTC'nin kurulması (1983)",
+            "Ortak Türk alfabesi kararı (2024)",
+          ] },
+          { tip: "sinifla", ad: "Hangi Gelenek?", acik: "Uygulamayı ilgili gelenek grubuna yerleştir.", kategoriler: ["Doğum", "Evlenme", "Cenaze", "Bayram, spor ve eğlence"], ogeler: [
+            { t: "Bebeğin tuzlanması", k: 0 }, { t: "Kırklama", k: 0 },
+            { t: "Kız isteme", k: 1 }, { t: "Söz kesme", k: 1 }, { t: "Kına gecesi", k: 1 },
+            { t: "Türbe yapımı", k: 2 }, { t: "Mezara taş dikme", k: 2 },
+            { t: "Nevruz", k: 3 }, { t: "Hıdırellez", k: 3 }, { t: "Cirit", k: 3 }, { t: "Halay", k: 3 }, { t: "At yarışı", k: 3 },
+          ] },
+          { tip: "quiz", ad: "Dil ve Gelenek Soruları", acik: "Ortak kültürel özellikler.", sorular: [
+            { s: "Türk dünyasının en önemli ortak kültürel özelliği nedir?", d: "Türk dili", y: ["Ortak para birimi", "Aynı iklim", "Ortak başkent"] },
+            { s: "Konargöçer Türk kültüründe edebiyatın hangi türü daha çok gelişmiştir?", d: "Sözlü edebiyat", y: ["Roman", "Gazetecilik", "Tiyatro metinleri"] },
+            { s: "Orhun Yazıtları hangi döneme aittir?", d: "8. yüzyıl Göktürk dönemine", y: ["12. yüzyıl Selçuklu dönemine", "16. yüzyıl Osmanlı dönemine", "MÖ 5. yüzyıl Saka dönemine"] },
+            { s: "Türk dünyasında farklı alfabelerin kullanılması hangi sorunu doğurmuştur?", d: "İletişim sıkıntısı", y: ["Nüfusun azalması", "Göçlerin durması", "Ticaretin yasaklanması"] },
+            { s: "2024'te kabul edilen ortak Türk alfabesi hangi alfabeyi temel alır?", d: "Latin alfabesi", y: ["Kiril alfabesi", "Arap alfabesi", "Uygur alfabesi"] },
+            { s: "Türk cumhuriyetleri Sovyetler Birliği döneminde hangi alfabeyi kullanmıştır?", d: "Kiril alfabesi", y: ["Runik alfabe", "Latin alfabesi", "Soğud alfabesi"] },
+            { s: "Anadolu ve Balkanlarda kutlanan, eski bahar törenlerinin devamı sayılan bayram hangisidir?", d: "Hıdırellez", y: ["Yuğ", "Kurban Bayramı", "Cumhuriyet Bayramı"] },
+            { s: "Ant içerek dostluğunu pekiştiren kişiler birbirini nasıl tanımlardı?", d: "Kan kardeşi", y: ["Sağdıç", "Arkuçı", "Yabgu"] },
+            { s: "Hangisi Türklerin ortak geleneksel sporlarından biri değildir?", d: "Kayak", y: ["Okçuluk", "Cirit", "Güreş"] },
+            { s: "İslamiyet'le birlikte önemli kişiler için yapılan büyük kurganların yerini ne almıştır?", d: "Türbeler", y: ["Obolar", "Kervansaraylar", "Çadırlar"] },
+            { s: "Kutadgu Bilig'in yazarı kimdir?", d: "Yusuf Has Hacip", y: ["Kaşgarlı Mahmut", "Yüknekli Edip Ahmet", "Hoca Ahmet Yesevi"] },
+          ] },
+        ],
+      },
+      {
+        id: "turk-dunyasi-kulturel-miras", ad: "Türk Dünyasının Kültürel Mirası", ikon: "🏛️", sayfa: "s. 214–218",
+        giris: "Yazıtlar, camiler ve türbeler somut; destanlar, ebru ve Türk kahvesi somut olmayan mirastır.",
+        bilgi: [
+          { b: "Kültürel miras", m: "Bir toplumun, kendinden önceki kuşaklardan devralıp koruduğu somut veya somut olmayan varlık ve olguların tümüdür. <b>Somut (maddi):</b> bina, anıt, yazıt, kitap, sanat eseri. <b>Somut olmayan:</b> folklor, gelenek-görenek, masal ve söylence. Bir kısım tabiat varlığı da somut miras sayılır." },
+          { tip: "tablo", b: "Somut kültürel miras örnekleri", genis: true, bas: ["Tür", "Örnekler"], sat: [
+            ["Yazıtlar", "Orhun Yazıtları (Bilge Kağan, Tonyukuk, Kültigin; 8. yüzyıl)"],
+            ["Kurgan, türbe, anıt mezar", "Esik Kurganları ve Hoca Ahmet Yesevi Türbesi (Kazakistan), Tac Mahal (Hindistan), Anıtkabir (Türkiye)"],
+            ["Camiler", "Bibi Hanım (Semerkant), Cuma (İsfahan), Selimiye (Edirne), Menûçihr (Kars)"],
+            ["Diğer mimari", "Saraylar (İshak Paşa Sarayı), hanlar, kervansaraylar, hamamlar, köprüler, çeşmeler"],
+          ] },
+          { tip: "harita", b: "Somut mirastan örnekler", harita: "dunya", etiket: true, noktalar: duz(MIRAS) },
+          { tip: "tablo", b: "Somut olmayan kültürel miras", genis: true, bas: ["Tür", "Örnekler"], sat: [
+            ["Edebî ürünler", "Oğuz Kağan, Ergenekon, Türeyiş ve Şu destanları; Dede Korkut Hikâyeleri; Nasreddin Hoca fıkraları"],
+            ["Dinî ve tasavvufi gelenekler", "Mevlevi Sema Töreni, Bektaşi Semah ritüeli, mevlit, iftar yemeği gelenekleri"],
+            ["Süsleme ve el sanatları", "Çinicilik, ebru, minyatür, hat, tezhip, sedef kakma, ipekli dokumacılık, halı ve kilim dokumacılığı"],
+            ["Yiyecek ve içecek", "Yassı ekmek, keşkek, mesir macunu, aşure, Türk kahvesi, çay ikramı"],
+            ["Gösteri sanatları", "Karagöz, meddahlık, orta oyunu, âşıklık geleneği"],
+          ] },
+          { tip: "tablo", b: "UNESCO'da tescilli ortak miras ve paylaşan ülkeler", genis: true, bas: ["Unsur", "Ülkeler"], sat: [
+            ["Nevruz Bayramı", "Türkiye, Azerbaycan, Kazakistan, Kırgızistan, Özbekistan, Türkmenistan, Tacikistan, Pakistan, Afganistan, Hindistan, İran, Irak"],
+            ["Nasreddin Hoca fıkra anlatma geleneği", "Türkiye, Azerbaycan, Kazakistan, Tacikistan, Kırgızistan, Türkmenistan, Özbekistan"],
+            ["Tezhip (nakış işleme)", "Türkiye, Azerbaycan, İran, Tacikistan, Özbekistan"],
+            ["Minyatür sanatı", "Özbekistan, Türkiye, Azerbaycan, İran"],
+            ["İftar gelenekleri", "Türkiye, Azerbaycan, Özbekistan, İran"],
+            ["Dede Korkut (Korkut Ata) mirası", "Türkiye, Azerbaycan, Kazakistan"],
+            ["Mangala (göçürme)", "Türkiye, Kazakistan, Kırgızistan"],
+            ["Bahar bayramı Hıdırellez", "Türkiye, Kuzey Makedonya"],
+          ] },
+        ],
+        oyunlar: [
+          { tip: "sinifla", ad: "Somut mu, Somut Olmayan mı?", acik: "Miras unsurunu türüne göre yerleştir.", adet: 14, kategoriler: ["Somut kültürel miras", "Somut olmayan kültürel miras"], ogeler: [
+            { t: "Orhun Yazıtları", k: 0 }, { t: "Selimiye Camii", k: 0 }, { t: "Tac Mahal", k: 0 }, { t: "Anıtkabir", k: 0 }, { t: "İshak Paşa Sarayı", k: 0 }, { t: "Hoca Ahmet Yesevi Türbesi", k: 0 }, { t: "III. Ahmet Çeşmesi", k: 0 }, { t: "Çanakkale Şehitler Abidesi", k: 0 }, { t: "Esik Kurganları", k: 0 },
+            { t: "Dede Korkut Hikâyeleri", k: 1 }, { t: "Mevlevi Sema Töreni", k: 1 }, { t: "Ebru sanatı", k: 1 }, { t: "Karagöz", k: 1 }, { t: "Nasreddin Hoca fıkrası anlatma geleneği", k: 1 }, { t: "Türk kahvesi ikramı", k: 1 }, { t: "Âşıklık geleneği", k: 1 }, { t: "Mesir macunu yapımı", k: 1 }, { t: "Ergenekon Destanı", k: 1 },
+          ] },
+          { tip: "harita", harita: "dunya", ad: "Miras Haritası", acik: "Sorulan somut kültürel miras unsurunu haritada bul.", noktalar: MIRAS },
+          { tip: "eslestir", ad: "Eser Nerede?", acik: "Yapıyı bulunduğu yerle eşleştir.", adet: 7, ciftler: [
+            ["Bibi Hanım Camii", "Semerkant (Özbekistan)"], ["Cuma Camii", "İsfahan (İran)"], ["Selimiye Camii", "Edirne"], ["Menûçihr Camii", "Kars"],
+            ["Tac Mahal", "Hindistan"], ["Esik Kurganları", "Kazakistan"], ["Orhun Yazıtları", "Moğolistan"], ["İshak Paşa Sarayı", "Doğubeyazıt (Ağrı)"],
+          ] },
+          { tip: "quiz", ad: "Kültürel Miras Soruları", acik: "Tanımlar ve örnekler.", sorular: [
+            { s: "Hangisi somut olmayan kültürel miras unsurudur?", d: "Meddahlık", y: ["Kervansaray", "Yazıt", "Türbe"] },
+            { s: "Orhun Yazıtları kimler adına dikilmiştir?", d: "Bilge Kağan, Tonyukuk ve Kültigin", y: ["Oğuz Kağan, Dede Korkut ve Nasreddin Hoca", "Ahi Evran, Yunus Emre ve Mevlana", "Farabi, Biruni ve İbni Sina"] },
+            { s: "Anadolu'nun fethinin sembolü sayılan cami hangisidir?", d: "Menûçihr Camii (Kars)", y: ["Selimiye Camii (Edirne)", "Cuma Camii (İsfahan)", "Bibi Hanım Camii (Semerkant)"] },
+            { s: "Tac Mahal hangi döneme aittir?", d: "Babürler dönemine", y: ["Göktürkler dönemine", "Sakalar dönemine", "Karahanlılar dönemine"] },
+            { s: "Hangisi Türk destanlarından biri değildir?", d: "Kutadgu Bilig", y: ["Ergenekon", "Türeyiş", "Şu"] },
+            { s: "UNESCO listesinde Hıdırellez'i Türkiye ile birlikte hangi ülke paylaşır?", d: "Kuzey Makedonya", y: ["Kazakistan", "İran", "Pakistan"] },
+            { s: "Mangala (göçürme) oyununu Türkiye ile birlikte hangi ülkeler paylaşır?", d: "Kazakistan ve Kırgızistan", y: ["İran ve Irak", "Hindistan ve Pakistan", "Azerbaycan ve Tacikistan"] },
+            { s: "Dede Korkut (Korkut Ata) mirası hangi ülkelerin ortak mirasıdır?", d: "Türkiye, Azerbaycan ve Kazakistan", y: ["Türkiye, İran ve Irak", "Türkiye ve Kuzey Makedonya", "Özbekistan, Hindistan ve Pakistan"] },
+            { s: "Kültürel miras kavramı için hangisi doğrudur?", d: "Önceki kuşaklardan devralınan somut ve somut olmayan unsurların tümüdür", y: ["Yalnızca binaları kapsar", "Yalnızca günümüzde üretilen eserleri kapsar", "Yalnızca müzelerdeki eşyaları kapsar"] },
+            { s: "Hangisi süsleme sanatlarından biridir?", d: "Tezhip", y: ["Keşkek", "Semah", "Cirit"] },
+          ] },
+        ],
+      },
+      {
+        id: "turk-dunyasi-iliskiler", ad: "Türkiye, KKTC ve Türk Dünyası İlişkileri", ikon: "🤝", sayfa: "s. 203, 216",
+        giris: "TÜRKSOY, Türk Devletleri Teşkilatı ve ortak kültürü yaşatan kurumlar.",
+        bilgi: [
+          { b: "Türkiye'nin rolü", l: [
+            "Türkiye, 1983'te kurulan <b>KKTC</b>'yi ve 1990 sonrası bağımsızlığını kazanan <b>Türkmenistan, Kazakistan, Özbekistan, Kırgızistan ve Azerbaycan</b>'ı resmî olarak tanıyan ilk ülkedir.",
+            "<b>TİKA</b> (Türk İşbirliği ve Koordinasyon Ajansı Başkanlığı) ve <b>Yunus Emre Enstitüsü</b> ekonomik, sosyal ve kültürel projelere destek verir.",
+            "Afet ve olağanüstü durumlarda <b>Kızılay</b> aracılığıyla yardım yapılır.",
+          ] },
+          { tip: "tablo", b: "İki teşkilat", genis: true, bas: ["", "TÜRKSOY", "Türk Devletleri Teşkilatı"], sat: [
+            ["Açık adı / eski adı", "Uluslararası Türk Kültürü Teşkilatı", "Eski adıyla Türk Konseyi (Türk Dili Konuşan Ülkeler İşbirliği Konseyi)"],
+            ["Kuruluş", "1993", "2009"],
+            ["Kurucular", "Azerbaycan, Kazakistan, Kırgızistan, Özbekistan, Türkmenistan, Türkiye", "Azerbaycan, Kazakistan, Kırgızistan, Türkiye"],
+            ["Sonradan", "Gözlemciler: KKTC, Tataristan, Başkurdistan, Altay, Saha, Tıva, Hakas, Gagavuz Yeri", "Özbekistan 2019'da tam üye. Gözlemciler: Macaristan (2018), Türkmenistan (2021), KKTC (2023)"],
+            ["Öne çıkan çalışma", "Her yıl bir şehri “Türk Dünyası Kültür Başkenti” seçer", "Ekonomik, sosyal, kültürel ve siyasi iş birliği; 2024'te ortak alfabe kararı"],
+          ] },
+          { tip: "tablo", b: "Türk Dünyası Kültür Başkentlerinden bazıları", bas: ["Yıl", "Şehir"], sat: [["2014", "Kazan (Tataristan, Rusya)"], ["2016", "Şeki (Azerbaycan)"], ["2020", "Hiva (Özbekistan)"], ["2022", "Bursa (Türkiye)"]] },
+          { tip: "harita", b: "Kültür başkentleri ve bazı üyeler", harita: "dunya", etiket: true, noktalar: duz(TESKILAT) },
+          { b: "Teşkilatın amaçları", m: "Türk Devletleri Teşkilatı, 1992'den itibaren toplanan Türkçe Konuşan Devletler Devlet Başkanları Zirveleri'nin ortaya koyduğu ortak irade ile kurulmuştur. Amaçlarından bazıları: barışın korunması, dış politikada ortak tutum, bölgesel ve ikili iş birliği; bilim, teknoloji, eğitim ve kültürde etkileşimin genişletilmesi." },
+        ],
+        oyunlar: [
+          { tip: "sinifla", ad: "TÜRKSOY mu, TDT mi?", acik: "Bilgiyi doğru teşkilata yerleştir.", kategoriler: ["TÜRKSOY", "Türk Devletleri Teşkilatı"], ogeler: [
+            { t: "1993'te kuruldu", k: 0 }, { t: "Uluslararası Türk Kültürü Teşkilatı", k: 0 }, { t: "Türk Dünyası Kültür Başkenti seçer", k: 0 }, { t: "Tataristan ve Başkurdistan gözlemci üyedir", k: 0 }, { t: "Kurucuları arasında Türkmenistan ve Özbekistan vardır", k: 0 }, { t: "Gagavuz Yeri gözlemci üyedir", k: 0 },
+            { t: "2009'da kuruldu", k: 1 }, { t: "Eski adı Türk Konseyi'dir", k: 1 }, { t: "Macaristan 2018'de gözlemci oldu", k: 1 }, { t: "Özbekistan 2019'da tam üye oldu", k: 1 }, { t: "2024'te ortak alfabe kararı bünyesinde alındı", k: 1 }, { t: "Dört kurucu üyesi vardır", k: 1 },
+          ] },
+          { tip: "eslestir", ad: "Kültür Başkentleri", acik: "Yılı Türk Dünyası Kültür Başkenti ile eşleştir.", ciftler: [["2014", "Kazan"], ["2016", "Şeki"], ["2020", "Hiva"], ["2022", "Bursa"]] },
+          { tip: "harita", harita: "dunya", ad: "Türk Dünyası Haritası", acik: "Kültür başkentlerini ve üyeleri haritada bul.", noktalar: TESKILAT },
+          { tip: "quiz", ad: "İş Birliği Soruları", acik: "Teşkilatlar ve kurumlar.", sorular: [
+            { s: "TÜRKSOY hangi yıl kurulmuştur?", d: "1993", y: ["1923", "1983", "2009"] },
+            { s: "Türk Devletleri Teşkilatı hangi yıl kurulmuştur?", d: "2009", y: ["1993", "2019", "2024"] },
+            { s: "Hangisi Türk Devletleri Teşkilatı'nın kurucu üyelerinden biri değildir?", d: "Özbekistan", y: ["Azerbaycan", "Kazakistan", "Kırgızistan"], a: "Özbekistan teşkilata 2019'da tam üye olarak katılmıştır." },
+            { s: "Hangisi Türk Devletleri Teşkilatı'nda gözlemci statüsündedir?", d: "Macaristan", y: ["Kazakistan", "Azerbaycan", "Kırgızistan"] },
+            { s: "KKTC, Türk Devletleri Teşkilatı'nda gözlemci statüsünü hangi yıl kazanmıştır?", d: "2023", y: ["1983", "2009", "2018"] },
+            { s: "Türkiye'nin Türk dünyasındaki projelere destek verdiği kuruluşlar hangileridir?", d: "TİKA ve Yunus Emre Enstitüsü", y: ["TÜİK ve TOKİ", "AKOM ve BEUS", "OECD ve UNISDR"] },
+            { s: "Türkiye, afet ve olağanüstü durumlarda Türk dünyasına yardımları hangi kurum aracılığıyla yapar?", d: "Kızılay", y: ["TÜRKSOY", "Kandilli Rasathanesi", "TÜİK"] },
+            { s: "“Türk Dünyası Kültür Başkenti”ni hangi teşkilat seçer?", d: "TÜRKSOY", y: ["Türk Devletleri Teşkilatı", "UNESCO", "TİKA"] },
+            { s: "2022 Türk Dünyası Kültür Başkenti hangi şehirdir?", d: "Bursa", y: ["Konya", "Kazan", "Hiva"] },
+            { s: "KKTC hangi yıl kurulmuştur?", d: "1983", y: ["1923", "1974", "1993"] },
+            { s: "Hangisi TÜRKSOY'un kurucu üyelerinden biri değildir?", d: "Macaristan", y: ["Türkmenistan", "Özbekistan", "Kırgızistan"] },
+          ] },
+        ],
+      },
+    ],
+  };
+})();
