@@ -59,7 +59,15 @@
   function ana() {
     iz.innerHTML = "";
     const say = (s) => { const k = tumKonular(s); return `${k.length} konu · ${k.reduce((t, x) => t + x.oyunlar.length, 0)} oyun`; };
-    const akd = CA.iklimBul("akdeniz");
+    // Öne çıkan: her açılışta rastgele bir konu ve o konudan bir oyun
+    const havuz = Object.keys(CA.siniflar).flatMap((s) => tumKonular(s).map((k) => ({ s, k })));
+    const one = havuz[Math.floor(Math.random() * havuz.length)];
+    const oi = Math.floor(Math.random() * one.k.oyunlar.length), oy = one.k.oyunlar[oi], tur = CA.oyunTurleri[oy.tip];
+    const iklimMi = one.k.id === "iklim-tipleri";
+    const rastIklim = CA.iklim[Math.floor(Math.random() * CA.iklim.length)];
+    const yan = iklimMi
+      ? `${CA.gorsel.grafik(rastIklim)}<p class="vitrin-not">Bu grafik hangi iklim türüne ait?</p>`
+      : `<div class="vitrin-ikon" aria-hidden="true">${one.k.ikon}</div><div class="vitrin-oyun"><span class="tur">${tur.ikon} ${tur.ad}</span><b>${oy.ad}</b><small>${oy.acik || ""}</small></div>`;
     uyg.innerHTML = `<div class="sarmal">
       <section class="hero"><span class="rozet">9. ve 10. sınıf coğrafya</span>
         <h1>Oku, haritada bul, oynayarak pekiştir.</h1>
@@ -68,10 +76,11 @@
       <div class="kartlar">
         ${Object.keys(CA.siniflar).map((s, i) => `<a class="kart sinif-kart${i ? " on" : ""}" href="#/s/${s}"><div class="no">${s}</div><h2 style="margin:.2em 0 0">${CA.siniflar[s].ad} Coğrafya</h2><p>${CA.siniflar[s].ozet}</p><p><b>${say(s)}</b></p></a>`).join("")}
       </div>
-      <a class="kart vitrin" href="#/s/9/k/iklim-tipleri">
-        <div><span class="rozet">Öne çıkan</span><h2 style="margin-top:0">İklim Türleri: Grafik Dedektifi</h2>
-          <p style="margin:0;color:var(--soluk)">Yandaki grafikte yaz ayları neredeyse yağışsız, kış ılık ve yağışlı. Sence hangi iklim? ${CA.iklim.length} iklim türünü grafik, bitki örtüsü ve haritayla tanı; yedi farklı oyunla sına.</p></div>
-        <div>${CA.gorsel.grafik(akd)}</div>
+      <a class="kart vitrin" href="#/s/${one.s}/k/${one.k.id}">
+        <div><span class="rozet">Öne çıkan · ${CA.siniflar[one.s].ad}</span><h2 style="margin-top:0">${one.k.ikon} ${one.k.ad}</h2>
+          <p style="margin:0;color:var(--soluk)">${one.k.giris}</p>
+          <p style="margin:.6em 0 0"><b>${one.k.oyunlar.length} oyun</b> seni bekliyor. Kısa bilgileri oku, sonra kendini sına.</p></div>
+        <div>${yan}</div>
       </a>
       <h2>Nasıl çalışır?</h2>
       <ol class="adimlar">

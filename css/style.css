@@ -202,3 +202,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--turuncu);outline-of
 .nokta-liste{list-style:none;margin:10px 0 0;padding:0;columns:260px 3;font-size:.9rem}
 .nokta-liste li{break-inside:avoid;margin:.15em 0}
 .nokta-liste b{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--deniz);color:#fff;font-size:.78rem;margin-right:4px}
+
+.vitrin-ikon{font-size:4.5rem;line-height:1;text-align:center;margin-bottom:10px}
+.vitrin-oyun{border:1px dashed var(--cizgi);border-left:5px solid var(--turuncu);border-radius:12px;padding:12px 14px;background:#fff}
+.vitrin-oyun .tur{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--turuncu)}
+.vitrin-oyun b{display:block;margin:2px 0}
+.vitrin-oyun small{color:var(--soluk);display:block;line-height:1.35}
+.vitrin-not{text-align:center;font-weight:600;margin:8px 0 0}
