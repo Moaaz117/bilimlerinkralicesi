@@ -94,7 +94,7 @@
   function sinifGor(s) {
     const sn = CA.siniflar[s];
     iz.innerHTML = `<a href="#/">Ana sayfa</a> › ${sn.ad}`;
-    uyg.innerHTML = `<div class="sarmal"><h1>${sn.ad} Coğrafya</h1><p style="color:var(--soluk);margin:0">${sn.ozet}</p>
+    uyg.innerHTML = `<div class="sarmal"><a class="geri-link" href="#/">← Ana sayfa</a><h1>${sn.ad} Coğrafya</h1><p style="color:var(--soluk);margin:0">${sn.ozet}</p>
       ${sn.not ? `<div class="uyari">ℹ️ ${sn.not}</div>` : ""}
       ${sn.uniteler.map((u, ui) => `<section class="unite"><h2><small>${ui + 1}. Ünite</small>${u.ad}</h2><div class="konular">
         ${u.konular.map((k) => `<a class="kart konu-kart" href="#/s/${s}/k/${k.id}"><span class="ikon" aria-hidden="true">${k.ikon}</span><span><b>${k.ad}</b><small>${k.oyunlar.length} oyun${k.sayfa ? " · " + k.sayfa : ""}</small><br>${yildizHTML(konuYildiz(s, k), k.oyunlar.length * 3)}</span></a>`).join("")}
@@ -105,7 +105,7 @@
     const sn = CA.siniflar[s];
     iz.innerHTML = `<a href="#/">Ana sayfa</a> › <a href="#/s/${s}">${sn.ad}</a> › ${konu.ad}`;
     bekleyenHaritalar.length = 0;
-    uyg.innerHTML = `<div class="sarmal">
+    uyg.innerHTML = `<div class="sarmal"><a class="geri-link" href="#/s/${s}">← ${sn.ad} konuları</a>
       <header class="konu-bas"><span class="rozet">${sn.ad}${konu.sayfa ? " · ders kitabı " + konu.sayfa : ""}</span>
         <h1>${konu.ikon} ${konu.ad}</h1><p class="giris">${konu.giris}</p>
         <div class="cipler"><a class="cip" href="#bilgiler" data-kaydir="bilgiler">📖 Kısa bilgiler</a><a class="cip dolu" href="#oyunlar" data-kaydir="oyunlar">🎮 ${konu.oyunlar.length} oyun</a></div></header>
