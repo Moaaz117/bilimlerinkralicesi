@@ -18,6 +18,9 @@ h2{font-size:1.3rem;margin-top:1.8em}
 /* üst */
 .ust{position:sticky;top:0;z-index:10;background:rgba(246,241,230,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--cizgi)}
 .ust-ic{display:flex;align-items:center;gap:14px;height:54px}
+.ust-geri{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--deniz);color:#fff;font-size:1.35rem;font-weight:800;text-decoration:none;box-shadow:var(--golge)}
+.ust-geri:hover{filter:brightness(1.1)}
+.ust-geri[hidden]{display:none}
 .logo{font-weight:800;text-decoration:none;color:var(--murekkep);white-space:nowrap}
 #iz{flex:1;min-width:0;font-size:.88rem;color:var(--soluk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #iz a{color:var(--soluk);text-decoration:none}

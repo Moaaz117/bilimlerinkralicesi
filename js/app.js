@@ -145,6 +145,10 @@
     const p = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/").filter(Boolean);
     const s = p[0] === "s" ? p[1] : null, sn = s && CA.siniflar[s];
     const konu = sn && p[2] === "k" ? tumKonular(s).find((k) => k.id === p[3]) : null;
+    const ustGeri = document.getElementById("ust-geri");
+    const oyunMu = konu && p[4] === "o" && konu.oyunlar[+p[5]];
+    if (ustGeri) ustGeri.hidden = !sn;
+    if (ustGeri) ustGeri.href = oyunMu ? `#/s/${s}/k/${konu.id}` : konu ? `#/s/${s}` : "#/";
     if (konu && p[4] === "o" && konu.oyunlar[+p[5]]) oyunGor(s, konu, +p[5]);
     else if (konu) konuGor(s, konu);
     else if (sn) sinifGor(s);
